@@ -1,0 +1,17 @@
+-- Copyright (C) Dave Goel 2026--now. Licensed under the Apache License 2.0; see LICENSE.
+module
+
+public import GalaxyAstrometry.Core.Basic
+public import GalaxyAstrometry.NonVacuity
+public import GalaxyAstrometry.Theorems.T01_LOSProjectionCancellationAndInteriorRecursion
+public import GalaxyAstrometry.Theorems.T02_FrickeAbelLiftAndPlummerPositivity
+public import GalaxyAstrometry.Theorems.T03_CoreCuspAngularRegularityObstruction
+public import GalaxyAstrometry.Theorems.T04_AllGammaAttainmentAndExactCancellation
+public import GalaxyAstrometry.Theorems.T05_RationalCoreCuspTwinsAndBernsteinCertificate
+public import GalaxyAstrometry.Theorems.T06_TextbookPlummerCuspODEContraction
+public import GalaxyAstrometry.Theorems.T07_ProjectedJeansVolterraAndCartesianClosure
+public import GalaxyAstrometry.Theorems.T08_RiemannLiouvilleAdjointAndVolterraDual
+public import GalaxyAstrometry.Theorems.T09_LOSOnlyMapMinimaxRate
+public import GalaxyAstrometry.Theorems.T10_LOSOnlyFiniteStarMinimaxRate
+public import GalaxyAstrometry.Theorems.T11_OrientationCrossoverMapMinimaxLaw
+public import GalaxyAstrometry.Theorems.T12_FiniteStarMinimaxOrientationAndPure2DLaw

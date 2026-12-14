@@ -1,0 +1,17 @@
+<!-- Copyright (C) Dave Goel 2026--now. Licensed under the Apache License 2.0; see LICENSE. -->
+# Reading Guide
+
+To audit the mathematical faithfulness and soundness of this formalization end-to-end, read the files in the following order:
+
+1. **`RegistryChallenge.lean`** — The sole compared theorem `GalaxyAstrometryTarget.galaxy_astrometry_core_theorems`, stated purely in Mathlib `v4.35.0` with zero custom definitions, zero custom interface structures, and zero custom axioms (`definition_names: []` in `comparator.json`), containing one intentional comparison placeholder.
+2. **`RegistrySolution.lean`** — Exact signature-matched proof of `GalaxyAstrometryTarget.galaxy_astrometry_core_theorems`, assembling all five pillars directly from the unconditional `GalaxyAstrometry` library with zero open proofs and zero custom axioms.
+3. **`CLAIM_MAP.tsv` & `PrintAxioms.lean`** — Complete 14-row index mapping the unified target theorem, 12 theorem modules (`T01`–`T12`), and non-vacuity witnesses (`nv_plummer_and_projection_witnesses`) to Theorems 1–5 of *One Proper-Motion Direction Breaks the Galaxy Dark-Matter Mass–Anisotropy Degeneracy*, together with automated `#print axioms` verification.
+4. **Unconditional Proof Library (`GalaxyAstrometry/`):**
+   - `Core/Basic.lean` & `NonVacuity.lean` — Shared definitions for Plummer profiles, Abel and projected-Jeans operators, Volterra closure and its formal adjoint, `3/2`-order Riemann–Liouville operators, rational `n = 11` core-vs-`1/r`-cusp twin profiles, the textbook-Plummer cusp ODE operator, and minimax rate functions, together with closed-form non-vacuity witnesses.
+   - `Theorems/T01`–`T02` — Symmetrized-gradient LOS chord cancellation, tensor-Jeans recursion uniqueness, global scalar virial identity, isotropic Plummer Eddington formulas, angular Gram positive-definiteness, Fricke positivity/dark-matter subtraction, disjoint bump separation, and 1D Borsuk–Ulam (Theorem 1).
+   - `Theorems/T03`–`T06` — `r^{-γ}` cusp potential-drop asymptotics, Abel injectivity, all-`γ` cancellation identities, exact `n = 11` rational core-vs-`1/r`-cusp twins with kernel-checked bivariate integer Bernstein positivity of all eight cleared Eddington sign functions on `(0, 1) × (0, 1/20]`, and unconditional Banach contraction fixed-point existence/uniqueness for the textbook-Plummer `+ L E⁸` `1/r`-cusp ODE (Theorem 3).
+   - `Theorems/T07`–`T08` — Exact projected-Jeans closure, bounded Volterra operator `H_θ` and uniform `L²`-adjoint bound `≤ 2`, fixed-Cartesian and pure-2D algebraic formulas, model-free kinematic-distance null identity, and exact `3/2`-order Riemann–Liouville adjoint pairing (Theorems 4–5).
+   - `Theorems/T09`–`T12` — Discrete Pinsker, LOS-only map-error and finite-star minimax rate balancing (`min{J, log(1/ε)}^{-s}`, `min{J, log n}^{-s}`), orientation crossover roots and uniform regime bounds for `h^{s+3/2}(θ + h) = ε` and `h^{s+2}(θ + h) = √(log n / n)`, zero-integral bump forward Abel scaling, and median-of-means binomial-Chernoff concentration (Theorems 2, 4, 5).
+5. **`formalization.yaml` & `scripts/`** — Metadata, scope disclosure (clearly separating Vlasov derivation of the tensor Jeans hierarchy, `d ≥ 2` Borsuk–Ulam, arbitrary-`K` multi-order annular Fricke lifting, multi-dimensional empirical-process coupling, and numerical benchmarks outside this comparison), `scripts/check.sh`, `scripts/audit.py`, and `scripts/kernel_replay.sh`.
+
+Copyright (C) Dave Goel 2026--now. Licensed under the Apache License 2.0; see LICENSE.

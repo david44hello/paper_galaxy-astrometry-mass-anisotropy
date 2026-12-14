@@ -1,0 +1,188 @@
+version: v0.4
+project:
+  name: Spherical mass-anisotropy non-identifiability, LOS minimax laws, core-cusp Eddington twins, projected-Jeans Volterra closure, and orientation crossover laws
+  description: >-
+    The compared statement uses only Mathlib definitions, zero custom
+    definitions, zero custom interface structures, and zero custom axioms, and
+    its proof uses zero custom axioms and imports only Mathlib together with
+    the unconditional GalaxyAstrometry proof modules (Core.Basic, NonVacuity,
+    and Theorems.T01 through Theorems.T12). Lean proves five unconditional
+    pure-Mathlib mathematical pillars of One Proper-Motion Direction Breaks the
+    Galaxy Dark-Matter Mass-Anisotropy Degeneracy: (1) interior tensor-Jeans
+    polynomial divergence recursion uniqueness, the global scalar virial
+    identity 2 pi int p Z(p) dp = (4 pi / 3) int r^3 nu(r) g(r) dr, and strict
+    positive-definiteness of angular Gram matrices (Theorem 1); (2) discrete
+    Pinsker inequality and LOS-only map-error (min{J, log(1/eps)}^{-s}) and
+    finite-star (min{J, log n}^{-s}) minimax rate balancing (Theorem 2);
+    (3) sharp O(L^{2-gamma}) cusp potential-drop asymptotics (0 < gamma < 2),
+    Abel projection injectivity, strict core DF positivity/monotonicity and
+    kernel-checked bivariate positivity of all eight cleared Eddington sign
+    functions on (0, 1) x (0, 1/20] for the rational n = 11 core-vs-1/r-cusp
+    twins, and unconditional Banach contraction fixed-point existence and
+    uniqueness for the textbook-Plummer + L E^8 1/r-cusp integral operator
+    (Theorem 3); (4) exact projected-Jeans closure Q = R + T - Z and
+    Q'(p) = -p A[nu g / r](p), Volterra closure U = H_theta(D_theta - Z), the
+    model-free kinematic-distance null int p (R + T - 2 Z) dp = 0, exact
+    3/2-order Riemann-Liouville adjoint pairing (pi / 2) int kappa F, the
+    uniform Volterra L^2-adjoint bound ||H_theta* psi||_{L^2} <= 2 ||psi||_{L^2},
+    unique positive crossover root h^{s+3/2}(theta + h) = eps, and
+    zero-integral bump forward Abel scaling (Theorem 4); and (5) unique
+    positive root and uniform regime bounds for
+    h^{s+2}(theta + h) = sqrt(log n / n) together with exact median-of-means
+    binomial-Chernoff concentration <= (sqrt 3 / 2)^{2m+1} (Theorem 5).
+    Derivation of the tensor Jeans hierarchy from the stationary collisionless
+    Boltzmann (Vlasov) equation, general-dimension Borsuk-Ulam (d >= 2),
+    arbitrary-K multi-order annular Fricke lifting, multi-dimensional
+    empirical-process coupling for finite-sample star catalogs, and numerical
+    galaxy-modeling benchmarks remain outside the comparison.
+  authors: [Dave Goel]
+  license: Apache-2.0
+  responsible_maintainers: [Dave Goel]
+classification:
+  arxiv: [astro-ph.GA, astro-ph.CO, math.AP, math.ST]
+  msc2020: [85A05, 85A15, 45D05, 45E10, 62G05, 62C20]
+sources:
+- title: "One Proper-Motion Direction Breaks the Galaxy Dark-Matter Mass-Anisotropy Degeneracy"
+  authors: [Dave Goel]
+  id: 10.5281/zenodo.25184681
+  type: paper
+  location: https://doi.org/10.5281/zenodo.25184681
+  relationship: formalizes
+  note: >-
+    Public v1.04 preprint (main commit 5aab79914d5262bb7e92ec3ab3a622aa94d0f2a1),
+    Theorems 1-5.
+- title: "Spherical stellar systems with spheroidal velocity distributions"
+  authors: [D. Merritt]
+  id: 10.1086/113810
+  type: paper
+  location: https://doi.org/10.1086/113810
+  relationship: background
+  note: Classical formulation of the spherical mass-anisotropy degeneracy in stellar dynamics.
+- title: "A METHOD FOR MEASURING (SLOPES OF) THE MASS PROFILES OF DWARF SPHEROIDAL GALAXIES"
+  authors: [Matthew G. Walker, Jorge Peñarrubia]
+  id: 10.1088/0004-637X/742/1/20
+  type: paper
+  location: https://doi.org/10.1088/0004-637X/742/1/20
+  relationship: background
+  note: Multi-population chemodynamic constraints on dwarf spheroidal mass profiles.
+- title: "Determining the Nature of Dark Matter with Astrometry"
+  authors: [Louis E. Strigari, James S. Bullock, Manoj Kaplinghat]
+  id: 10.1086/512976
+  type: paper
+  location: https://doi.org/10.1086/512976
+  relationship: background
+  note: Proper-motion astrometry for breaking the mass-anisotropy degeneracy in dwarf galaxies.
+- title: "Stellar dynamics and the description of stellar systems"
+  authors: [H Dejonghe]
+  id: 10.1016/0370-1573(86)90098-0
+  type: paper
+  location: https://doi.org/10.1016/0370-1573(86)90098-0
+  relationship: background
+  note: Phase-space distribution functions and higher-order Jeans moments for spherical stellar systems.
+- title: "Dynamische Begründung der Geschwindigkeitsverteilung im Sternsystem"
+  authors: [W. Fricke]
+  id: 10.1002/asna.19522800502
+  type: paper
+  location: https://doi.org/10.1002/asna.19522800502
+  relationship: background
+  note: Fricke angular-momentum expansions of phase-space distribution functions.
+prover:
+  name: Lean
+  version: v4.35.0
+dependencies:
+- name: mathlib
+  version: v4.35.0
+artifacts:
+  lean_root: .
+  lean_toolchain: lean-toolchain
+  lakefile: lakefile.toml
+  lake_manifest: lake-manifest.json
+  challenge_module: RegistryChallenge
+  solution_module: RegistrySolution
+  comparator_config: comparator.json
+  verification_script: scripts/check.sh
+  readme: README.md
+  reading_guide: WHAT_TO_READ.md
+  claim_map: CLAIM_MAP.tsv
+  axiom_probe: PrintAxioms.lean
+  frozen_manifest: FROZEN_STATEMENTS_SHA256SUMS
+  kernel_replay_script: scripts/kernel_replay.sh
+summary:
+  title: Spherical mass-anisotropy non-identifiability, LOS minimax laws, core-cusp Eddington twins, projected-Jeans Volterra closure, and orientation crossover laws
+  abstract: >-
+    Lean proves five unconditional pure-Mathlib mathematical pillars of One
+    Proper-Motion Direction Breaks the Galaxy Dark-Matter Mass-Anisotropy
+    Degeneracy: interior tensor-Jeans recursion uniqueness, the global scalar
+    virial identity, and angular Gram positive-definiteness; discrete Pinsker
+    and LOS-only map-error and finite-star minimax rate balancing; O(L^{2-gamma})
+    cusp potential-drop asymptotics, Abel injectivity, rational n = 11
+    core-vs-1/r-cusp twins with eight bivariate Eddington positivity
+    certificates, and unconditional Banach contraction for the textbook-Plummer
+    cusp ODE; exact projected-Jeans and bounded Volterra closure, model-free
+    kinematic-distance null identity, 3/2-order Riemann-Liouville adjoint
+    pairing, uniform Volterra L^2-adjoint bound, orientation crossover root,
+    and bump forward Abel scaling; and the finite-star orientation crossover
+    law with median-of-means binomial-Chernoff concentration, using zero custom
+    definitions and zero custom axioms.
+status:
+  completeness: partial
+  scope: >-
+    GalaxyAstrometryTarget.galaxy_astrometry_core_theorems alone is compared.
+    Zero custom definitions, zero custom interface structures, and zero custom
+    axioms appear in RegistryChallenge, which imports only Mathlib and contains
+    one intentional comparison placeholder. RegistrySolution imports Mathlib
+    together with the unconditional GalaxyAstrometry library (Core.Basic,
+    NonVacuity, and Theorems.T01 through Theorems.T12), with zero open proofs
+    and zero custom axioms.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: [propext, Classical.choice, Quot.sound]
+automation:
+  methods:
+  - method: agent
+    tool_setup: >-
+      Under the author's direction Google Gemini authored, proved, and packaged
+      the standalone GalaxyAstrometryTarget formalization and its unconditional
+      GalaxyAstrometry proof modules. Separate Google Gemini sessions
+      independently reviewed the statement, scope, and package and verified the
+      proofs. No human review is claimed.
+fidelity:
+  divergences: >-
+    The formalization establishes five unconditional pure-Mathlib mathematical
+    pillars of Theorems 1-5 verbatim with zero custom definitions. Derivation
+    of the tensor Jeans hierarchy from the stationary collisionless Boltzmann
+    (Vlasov) equation, general-dimension Borsuk-Ulam (d >= 2), arbitrary-K
+    multi-order annular Fricke lifting, multi-dimensional empirical-process
+    coupling for finite-sample star catalogs, and numerical galaxy-modeling
+    benchmarks remain outside the comparison.
+review:
+  status: agent-reviewed
+  reviewers:
+  - Google Gemini
+  notes: >-
+    Independent sessions checked all five pillars of
+    GalaxyAstrometryTarget.galaxy_astrometry_core_theorems and verified exact
+    scope and printed numbering against public v1.04.
+alignment:
+  namespace: GalaxyAstrometryTarget
+  statements:
+  - source: >-
+      (1) Interior tensor-Jeans polynomial divergence recursion uniqueness,
+      global scalar virial identity, and strict angular Gram
+      positive-definiteness (Theorem 1). (2) Discrete Pinsker inequality and
+      LOS-only map-error and finite-star minimax rate balancing (Theorem 2).
+      (3) O(L^{2-gamma}) cusp potential-drop asymptotics, Abel projection
+      injectivity, core DF positivity/monotonicity and eight bivariate
+      Eddington positivity certificates for the rational n = 11 core-vs-1/r-cusp
+      twins, and unconditional Banach contraction fixed point for the
+      textbook-Plummer + L E^8 cusp ODE (Theorem 3). (4) Exact projected-Jeans
+      closure, bounded Volterra closure U = H_theta(D_theta - Z), model-free
+      kinematic-distance null identity, 3/2-order Riemann-Liouville adjoint
+      pairing, uniform Volterra L^2-adjoint bound, unique crossover root
+      h^{s+3/2}(theta + h) = eps, and zero-integral bump forward Abel scaling
+      (Theorem 4). (5) Unique positive root and uniform regime bounds for
+      h^{s+2}(theta + h) = sqrt(log n / n) and exact median-of-means
+      binomial-Chernoff concentration (Theorem 5).
+    lean: GalaxyAstrometryTarget.galaxy_astrometry_core_theorems
+    module: RegistryChallenge
+    status: proved

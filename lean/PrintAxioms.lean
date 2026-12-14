@@ -1,0 +1,20 @@
+-- Copyright (C) Dave Goel 2026--now. Licensed under the Apache License 2.0; see LICENSE.
+module
+
+import GalaxyAstrometry
+import RegistrySolution
+
+#print axioms GalaxyAstrometryTarget.galaxy_astrometry_core_theorems
+#print axioms GalaxyAstrometry.nv_plummer_and_projection_witnesses
+#print axioms GalaxyAstrometry.t01_los_projection_cancellation_and_interior_recursion
+#print axioms GalaxyAstrometry.t02_fricke_abel_lift_and_plummer_positivity
+#print axioms GalaxyAstrometry.t03_core_cusp_angular_regularity_obstruction
+#print axioms GalaxyAstrometry.t04_all_gamma_attainment_and_exact_cancellation
+#print axioms GalaxyAstrometry.t05_rational_core_cusp_twins_and_bernstein_certificate
+#print axioms GalaxyAstrometry.t06_textbook_plummer_cusp_ode_contraction
+#print axioms GalaxyAstrometry.t07_projected_jeans_volterra_and_cartesian_closure
+#print axioms GalaxyAstrometry.t08_riemann_liouville_adjoint_and_volterra_dual
+#print axioms GalaxyAstrometry.t09_los_only_map_minimax_rate
+#print axioms GalaxyAstrometry.t10_los_only_finite_star_minimax_rate
+#print axioms GalaxyAstrometry.t11_orientation_crossover_map_minimax_law
+#print axioms GalaxyAstrometry.t12_finite_star_minimax_orientation_and_pure2d_law
