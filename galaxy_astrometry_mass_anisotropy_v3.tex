@@ -1,0 +1,868 @@
+\documentclass[11pt,reqno]{amsart}
+
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage[margin=1.0in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,array,multirow}
+\usepackage{placeins}
+\usepackage{needspace}
+\usepackage{xcolor}
+\usepackage{tikz,pgfplots}
+\pgfplotsset{compat=1.18}
+\usepgfplotslibrary{fillbetween}
+\usepackage[colorlinks=true,linkcolor=blue!65!black,citecolor=blue!65!black,urlcolor=blue,
+  pdftitle={One Proper-Motion Direction Breaks the Galaxy Dark-Matter Mass-Anisotropy Degeneracy},
+  pdfauthor={Dave Goel}]{hyperref}
+
+\definecolor{provedGreen}{RGB}{22,124,66}
+\definecolor{provedGreenFill}{RGB}{210,242,222}
+\definecolor{ruledRed}{RGB}{185,36,42}
+\definecolor{ruledRedFill}{RGB}{246,192,196}
+\definecolor{curveBlue}{RGB}{24,84,168}
+\definecolor{curveOrange}{RGB}{204,98,16}
+\definecolor{curvePurple}{RGB}{118,46,158}
+\definecolor{unknownGrey}{RGB}{244,245,248}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newtheorem{proposition}{Proposition}
+\newtheorem{corollary}{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}{Definition}
+\newtheorem{openquestion}{Open Question}[section]
+\newtheorem{conjecture}[openquestion]{Conjecture}
+\theoremstyle{remark}
+\newtheorem{remark}{Remark}
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\Prob}{\mathbb{P}}
+\newcommand{\bx}{\mathbf{x}}
+\newcommand{\bv}{\mathbf{v}}
+\newcommand{\bu}{\mathbf{u}}
+\newcommand{\be}{\mathbf{e}}
+\newcommand{\SymD}{\mathsf{D}}
+\newcommand{\vlos}{v_{\mathrm{los}}}
+\newcommand{\rhotot}{\rho_{\mathrm{tot}}}
+\newcommand{\Mtot}{M_{\mathrm{tot}}}
+\newcommand{\fDM}{f_{\mathrm{DM}}}
+\newcommand{\Dgal}{D_{\mathrm{gal}}}
+\newcommand{\Dtr}{D_{\mathrm{tr}}}
+\newcommand{\calG}{\mathcal{G}}
+\newcommand{\calA}{\mathcal{A}}
+\newcommand{\calE}{\mathcal{E}}
+\DeclareMathOperator{\Div}{div}
+\DeclareMathOperator{\im}{Im}
+\DeclareMathOperator{\rank}{rank}
+\DeclareMathOperator{\supp}{supp}
+\DeclareMathOperator{\Var}{Var}
+
+\title[One Proper-Motion Direction Breaks Dark-Matter Degeneracy]{One Proper-Motion Direction Breaks the\\Galaxy Dark-Matter Mass--Anisotropy Degeneracy}
+\author{Dave Goel}
+\date{}
+
+\usepackage{enumitem}
+\usepackage{xurl}
+\begin{document}
+
+\maketitle
+
+\begin{center}
+\vspace{-0.85em}
+{\small \href{https://doi.org/10.5281/zenodo.25184682}{December 13, 2026}\footnotemark[1] \textperiodcentered{} \href{https://mathpreprints.org/UVMSE.DSRBP}{mathpreprints.org/UVMSE.DSRBP}}
+\vspace{0.55em}
+\end{center}
+
+\begin{abstract}
+Can higher-order line-of-sight (LOS) velocity moments, multiple tracer populations, phase-space positivity, or partial proper motions break the spherical mass--anisotropy degeneracy? On perturbative Plummer neighborhoods, we prove five sharp theorems. First, for any order $2K\ge 2$ and $J\ge 1$ tracers, strictly positive Fricke equilibria match all surface brightnesses and LOS moments through $2K$ while varying interior gravity freely. Second, LOS-only minimax force error over $C^s$ halos is $\Theta(\min\{J,\log(1/\epsilon)\}^{-s})$ at error $\epsilon$ (or $\Theta(\min\{J,\log n\}^{-s})$ with $n$ stars), leaving a fixed-$J$ floor. Third, uniform $o(L^{2-\gamma})$ angular-momentum regularity sharply forbids core-vs-$r^{-\gamma}$-cusp matching ($0<\gamma<2$); at $\gamma=1$, an exact Plummer galaxy hides a $1/r$ cusp enclosing $11.7\times$ more inner mass. Fourth and fifth, adding one proper-motion direction (radial weight $\theta\in[0,1]$) gives closed-form Volterra inversion (algebraic at Cartesian $\theta=1/2$) and minimax error $\Theta(h^s)$ where $h^{s+3/2}(\theta+h)=\epsilon$ (or $h^{s+2}(\theta+h)=(\log n/n)^{1/2}$ for randomized $n$-star channels), beating tangential astrometry by one derivative.\footnotemark[2]
+\end{abstract}
+\footnotetext[1]{\raggedright Public chronology (UTC; \href{https://github.com/david44hello/paper_galaxy-astrometry-mass-anisotropy/tree/main/timestamps}{timestamp proofs} on GitHub):
+\begin{itemize}[leftmargin=1.05em,topsep=0.5pt,itemsep=0.2pt,parsep=0pt]\raggedright
+\item \textbf{2026-12-14, 09:32 UTC} --- v1.04: \href{https://doi.org/10.5281/zenodo.25184682}{doi:10.5281/zenodo.25184682} (latest \href{https://doi.org/10.5281/zenodo.25184681}{25184681}) $\cdot$ \href{https://github.com/david44hello/paper_galaxy-astrometry-mass-anisotropy/tree/v1.04}{GitHub v1.04} (09:45 UTC) $\cdot$ \href{https://hexagonmath.org/2612.02003}{Hexagon 2612.02003}
+\item \textbf{2026-12-17, 21:46 UTC} --- v2: \href{https://doi.org/10.5281/zenodo.25349084}{doi:10.5281/zenodo.25349084}
+\item \textbf{2026-12-23, 03:26 UTC} --- v3: \href{https://doi.org/10.5281/zenodo.25550609}{doi:10.5281/zenodo.25550609} $\cdot$ \href{https://github.com/david44hello/paper_galaxy-astrometry-mass-anisotropy/tree/v3}{GitHub v3}
+\end{itemize}}
+\footnotetext[2]{\raggedright Lean~4 source: \url{https://github.com/david44hello/paper_galaxy-astrometry-mass-anisotropy/tree/v2.01/lean} (checked with \texttt{lake comparator} using \texttt{nanoda}~0.4.32). The one checked statement (steps behind Theorems~1--5, for functions with stated regularity and decay that obey the radial Jeans equation and, in two clauses, the first identity in equation~11, which the same Lean files also prove) is proved unconditionally using only Lean's three standard axioms. Theorems~1--5 are not formalized as stated.}
+\setcounter{footnote}{2}
+
+\section{Introduction}
+\label{sec:intro}
+
+Measuring the dark-matter density profiles of dispersion-supported spherical stellar systems---especially Milky Way dwarf spheroidal galaxies and globular clusters---is a central empirical probe of the nature of dark matter. Because stars in these systems are collisionless on dynamical timescales, their steady-state phase-space distribution function $f(\bx,\bv)\ge 0$ obeys the stationary collisionless Boltzmann (Vlasov) equation in the total gravitational potential $\Phi(r)$ (with relative potential $\Psi(r)=-\Phi(r)\to 0$ as $r\to\infty$ and inward gravitational acceleration $g(r)=\Phi'(r)=-\Psi'(r)>0$). By Jeans' theorem, any nonrotating spherical equilibrium depends only on specific binding energy $E=\Psi(r)-|\bv|^2/2$ and angular momentum magnitude $L=|\bx\times\bv|$, with $f(E,L)=0$ for $E\le 0$.
+
+When observations record only projected sky radii $p$ and line-of-sight (LOS) velocities $\vlos$, the spherical Jeans equation links tracer number density $\nu(r)$ (uniquely deprojected from surface density $\Sigma(p)$ via Abel inversion) and gravitational acceleration $g(r)$ to two unknown radial pressure profiles: $P_r(r)=\nu(r)\sigma_r^2(r)$ and one-component transverse pressure $P_t(r)=\nu(r)\sigma_\theta^2(r)=\nu(r)\sigma_\phi^2(r)$, with Binney anisotropy $\beta(r)=1-P_t(r)/P_r(r)$. Binney and Mamon~\cite{Binney1982} formulated this classical second-order mass--anisotropy degeneracy: infinitely many pairs $(g,\beta)$ reproduce identical $\Sigma(p)$ and $\Sigma(p)\langle\vlos^2\rangle(p)$.
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+  name=topax,
+  width=0.88\textwidth,
+  height=4.05cm,
+  xmode=log,
+  xmin=0.018, xmax=2.2,
+  ymin=-1.5, ymax=5.6,
+  xtick={0.02,0.05,0.1,0.2,0.5,1,2},
+  xticklabels={$0.02$,$0.05$,$0.1$,$0.2$,$0.5$,$1$,$2$},
+  ytick={-1,0,1,2,3,4,5},
+  yticklabel={\pgfmathprintnumber{\tick}\%},
+  ylabel={Excess over Plummer},
+  ylabel style={font=\scriptsize},
+  tick label style={font=\scriptsize},
+  grid=both,
+  major grid style={gray!22},
+  minor grid style={gray!10},
+  title style={font=\bfseries\footnotesize, at={(0.5,1.02)}, anchor=south},
+  title={(a) Line-of-sight spectroscopy only ($Z$): $11.7\times$ inner-mass cusp is invisible}
+]
+  \addplot[line width=2.2pt, ruledRed, mark=*, mark size=1.5pt, mark indices={1,3,5,7,11,14,17}] coordinates
+    {(0.020,0.0) (0.030,0.0) (0.050,0.0) (0.075,0.0) (0.100,0.0) (0.140,0.0) (0.200,0.0) (0.280,0.0) (0.360,0.0) (0.450,0.0) (0.500,0.0) (0.650,0.0) (0.800,0.0) (1.000,0.0) (1.300,0.0) (1.600,0.0) (2.000,0.0)};
+  \addplot[line width=1.6pt, dashed, curveBlue, mark=square*, mark size=1.5pt, mark options={fill=white, draw=curveBlue, solid}, mark indices={2,4,6,9,12,15}] coordinates
+    {(0.020,0.0) (0.030,0.0) (0.050,0.0) (0.075,0.0) (0.100,0.0) (0.140,0.0) (0.200,0.0) (0.280,0.0) (0.360,0.0) (0.450,0.0) (0.500,0.0) (0.650,0.0) (0.800,0.0) (1.000,0.0) (1.300,0.0) (1.600,0.0) (2.000,0.0)};
+  \node[font=\bfseries\scriptsize, text=ruledRed, fill=white, fill opacity=0.92, text opacity=1, draw=ruledRed!40, rounded corners=2pt, inner sep=3.5pt, align=center] at (axis cs:0.20,3.15)
+    {Core \& $1/r$ cusp sit identically on $0\%$ at every radius\\($|\Delta Z/Z| < 10^{-11}$, identical $\Sigma(p)$; Thm.~\ref{thm:corecusp})};
+  \draw[->, >=stealth, thick, ruledRed] (axis cs:0.20,2.05) -- (axis cs:0.20,0.22);
+\end{axis}
+
+\begin{axis}[
+  name=botax,
+  at={(topax.below south west)},
+  anchor=above north west,
+  yshift=-0.52cm,
+  width=0.88\textwidth,
+  height=4.05cm,
+  xmode=log,
+  xmin=0.018, xmax=2.2,
+  ymin=-1.5, ymax=5.6,
+  xtick={0.02,0.05,0.1,0.2,0.5,1,2},
+  xticklabels={$0.02$,$0.05$,$0.1$,$0.2$,$0.5$,$1$,$2$},
+  ytick={-1,0,1,2,3,4,5},
+  yticklabel={\pgfmathprintnumber{\tick}\%},
+  xlabel={Projected sky radius $p$ (dimensionless Plummer units)},
+  ylabel={Excess over Plummer},
+  xlabel style={font=\scriptsize},
+  ylabel style={font=\scriptsize},
+  tick label style={font=\scriptsize},
+  grid=both,
+  major grid style={gray!22},
+  minor grid style={gray!10},
+  legend columns=2,
+  legend style={at={(0.5,-0.38)}, anchor=north, font=\scriptsize, cells={anchor=west}, column sep=6pt, draw=gray!50, fill=white},
+  title style={font=\bfseries\footnotesize, at={(0.5,1.02)}, anchor=south},
+  title={(b) One Cartesian PM axis ($Q = 2D_{1/2}-Z$): same two galaxies split}
+]
+  \addplot[name path=cuspQ, line width=2.2pt, ruledRed, mark=*, mark size=1.5pt, mark indices={1,3,5,7,11,14,17}] coordinates
+    {(0.020,4.6270) (0.030,4.5578) (0.050,4.3778) (0.075,4.1007) (0.100,3.7891) (0.140,3.2578) (0.200,2.4609) (0.280,1.5046) (0.360,0.7300) (0.450,0.0856) (0.500,-0.1780) (0.650,-0.6498) (0.800,-0.7979) (1.000,-0.7526) (1.300,-0.5421) (1.600,-0.3568) (2.000,-0.2010)};
+  \addlegendentry{$1/r$ dark-matter cusp ($11.74\times$ inner mass at $t{=}0.01$)}
+
+  \addplot[name path=coreQ, line width=1.6pt, dashed, curveBlue, mark=square*, mark size=1.5pt, mark options={fill=white, draw=curveBlue, solid}, mark indices={2,4,6,9,12,15}] coordinates
+    {(0.020,0.0) (0.030,0.0) (0.050,0.0) (0.075,0.0) (0.100,0.0) (0.140,0.0) (0.200,0.0) (0.280,0.0) (0.360,0.0) (0.450,0.0) (0.500,0.0) (0.650,0.0) (0.800,0.0) (1.000,0.0) (1.300,0.0) (1.600,0.0) (2.000,0.0)};
+  \addlegendentry{Textbook isotropic Plummer core (baseline $0\%$)}
+
+  \addplot[ruledRedFill, opacity=0.55] fill between[of=cuspQ and coreQ];
+
+  \draw[<->, >=stealth, thick, provedGreen!85!black] (axis cs:0.030,0.12) -- (axis cs:0.030,4.45);
+  \node[font=\bfseries\scriptsize, text=provedGreen!75!black, anchor=west, fill=white, fill opacity=0.92, text opacity=1, inner sep=1.2pt, align=left] at (axis cs:0.036,1.95)
+    {$+4.63\%$ inner signal\\exposes the $1/r$ cusp\\(Thm.~\ref{thm:crossover}, Eq.~\eqref{eq:Q_int})};
+  \node[font=\scriptsize, text=gray!75!black, anchor=west, fill=white, fill opacity=0.92, text opacity=1, inner sep=1.5pt, align=left] at (axis cs:0.55,2.75)
+    {Virial balance\\($-0.80\%$ outer lobe)};
+  \draw[->, >=stealth, thin, gray!75!black] (axis cs:0.80,1.85) -- (axis cs:0.80,-0.68);
+\end{axis}
+\end{tikzpicture}
+\caption{Resolution of the galaxy dark-matter mass--anisotropy degeneracy for two certified spherical equilibria: a textbook isotropic Plummer core (blue dashed) and a strictly positive $+LE^8$ $1/r$ dark-matter cusp enclosing $11.74\times$ more inner mass at compactified radius $t = r/\sqrt{1+r^2} = 0.01$ with identical total mass $M_{\mathrm{tot}} = 1$ (red solid; certified at $n = 11, \eta = 1/25$, Theorem~\ref{thm:corecusp}). Both panels plot relative excess $(S(p)-Z_0(p))/Z_0(p)$ against projected sky radius $p$ ($Z_0(p) = \frac{\pi}{16}(1+p^2)^{-5/2}$). \emph{Top (line-of-sight spectroscopy only, $S = Z$):} Both galaxies produce identical surface brightness $\Sigma(p)$ and identical LOS velocity pressure ($|\Delta Z/Z| < 10^{-11}$), hiding the $11.74\times$ inner-mass cusp completely. \emph{Bottom (with one fixed Cartesian proper-motion direction, $S = Q = 2D_{1/2}-Z$):} Adding a single sky-plane proper-motion orientation immediately splits the same two galaxies apart, producing a noiseless $+4.63\%$ projected inner excess at $p = 0.02$ (compensating to $-0.80\%$ near $p = 0.80$; finite-$n$ survey detection is quantified in \S\ref{sec:numerics}) that directly reconstructs interior gravity via Theorem~\ref{thm:crossover}.}
+\label{fig:before_after}
+\end{figure}
+
+Over the past four decades, four major observational and theoretical strategies have been pursued to break this degeneracy (see~\cite{Battaglia2022,Binney2008} for broad context):
+\begin{enumerate}
+\item \emph{Higher-order LOS velocity moments} ($2K\ge 4$, kurtosis, Gauss--Hermite $h_4$, and Virial Shape Parameters): Merrifield and Kent~\cite{Merrifield1990}, Kent~\cite{Kent1990}, Dejonghe and Merritt~\cite{Dejonghe1992}, Gerhard~\cite{Gerhard1993}, \L okas~\cite{Lokas2002}, Richardson and Fairbairn~\cite{Richardson2013,Richardson2014}, Read and Steger~\cite{Read2017} (GravSphere), and Ba\~nares-Hern\'andez, Read, and J\'ulio~\cite{Banares2026} (GravSphere2).
+\item \emph{Multiple distinct chemodynamical tracer populations} ($J\ge 2$): Walker and Pe\~narrubia~\cite{Walker2011}, Amorisco and Evans~\cite{Amorisco2011}, and Agnello and Evans~\cite{Agnello2012}.
+\item \emph{Strict phase-space nonnegativity ($f\ge 0$):} Dejonghe~\cite{Dejonghe1986}, Dejonghe and Merritt~\cite{Dejonghe1992} (\S5), Merritt~\cite{Merritt1993,Merritt2006}, An and Evans~\cite{An2006,An2009}, Evans, An, and Walker~\cite{Evans2009}, Ciotti and Morganti~\cite{Ciotti2010}, An~\cite{An2011}, Breddels and Helmi~\cite{Breddels2013}, S\'anchez Almeida, Plastino, and Trujillo~\cite{SanchezAlmeida2023}, and Valenciano et al.~\cite{Valenciano2026}.
+\item \emph{Internal proper motions ($\mu_R,\mu_T$) from HST, Gaia, JWST, and future ELT/Roman astrometry:} Leonard and Merritt~\cite{Leonard1989}, Strigari, Bullock, and Kaplinghat~\cite{Strigari2007}, van der Marel and Anderson~\cite{vanderMarel2010}, An, Evans, and Deason~\cite{An2012}, Watkins et al.~\cite{Watkins2013}, Cappellari~\cite{Cappellari2015}, Massari et al.~\cite{Massari2018}, Lazar and Bullock~\cite{Lazar2020}, Vitral and Mamon~\cite{Vitral2021}, Rehemtulla, Valluri, and Vasiliev~\cite{Rehemtulla2022} (NIMBLE), Guerra, Geha, and Strigari~\cite{Guerra2023}, Vitral et al.~\cite{Vitral2024}, Sanjeev~\cite{Sanjeev2026}, and Valluri et al.~\cite{Valluri2026} (DESI DR2 NIMBLE).
+\end{enumerate}
+
+\begin{table}[t]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{3.2pt}
+\renewcommand{\arraystretch}{1.18}
+\begin{tabular}{@{} >{\raggedright\arraybackslash}p{2.3cm} >{\raggedright\arraybackslash}p{3.9cm} >{\raggedright\arraybackslash}p{5.8cm} >{\raggedright\arraybackslash}p{2.6cm} @{}}
+\toprule
+\textbf{Pillar} & \textbf{Prior Literature} & \textbf{This Paper (Main Results)} & \textbf{Verifications} \\
+\midrule
+\textbf{\S\ref{sec:los}} Finite-Order LOS \& Multi-Tracer (Thms.~\ref{thm:nonident}--\ref{thm:losminimax}) & Dejonghe--Merritt~\cite{Dejonghe1992} Q3 \& \S5 positivity gap; higher-order Jeans~\cite{Banares2026,Merrifield1990,Richardson2013} \& multi-population studies~\cite{Amorisco2011,Walker2011}. & Strictly positive Fricke equilibria match all LOS moments through $2K$ across $J$ tracers with free force jets; sharp LOS-only minimax $\Theta(\min\{J,\log(1/\epsilon)\}^{-s})$ \& $\Theta(\min\{J,\log n\}^{-s})$. & Exact rational $K{=}2, J{=}2$ Bernstein witness ($|\Delta\text{LOS}|$ $\le 6.7{\times}10^{-16}$) \& shell demo. \\
+\textbf{\S\ref{sec:corecusp}} Core--Cusp Angular Threshold (Thm.~\ref{thm:corecusp}) & Cusp--anisotropy bounds~\cite{An2006,Ciotti2010}, massless Plummer-in-Hernquist ($\beta{=}-1/2$)~\cite{Breddels2013,Hernquist1990}, isotropic exclusions~\cite{SanchezAlmeida2023,Valenciano2026}. & Sharp $o(L^{2-\gamma})$ obstruction vs.\ $O(L^{2-\gamma})$ attainment for all $0<\gamma<2$; exact rational $1/r$-cusp ($0<\eta\le 1/20$) \& textbook Plummer $+LE^8$ cusp ($11.74\times$ inner mass). & Bivariate integer Bernstein; 36-digit dyadic interval ODE ($11.7438\times$ at $t{=}0.01$). \\
+\textbf{\S\ref{sec:crossover}} Single-Direction PM Crossover (Thm.~\ref{thm:crossover}) & Classical 2-component PM inversion~\cite{Leonard1989} \& global Mellin moments~\cite{An2012}; forward Abel integrals~\cite{Cappellari2015,Strigari2007}. & Closed-form Volterra closure $U=H_\theta(D_\theta-Z)$, algebraic shortcut $Q=2D_{1/2}-Z$, zero-spec 2D formula, and sharp law $h^{s+3/2}(\theta+h)=\epsilon$ (1-derivative radial advantage). & Identities to $5.8{\times}10^{-11}$; bump slopes $4.55$ vs.\ $5.52$; adjoint ratio $1.995\times$. \\
+\textbf{\S\ref{sec:finitestar}} Finite-Star Minimax \& Surveys (Thm.~\ref{thm:finitestar}, \S\ref{sec:numerics}) & Isotropic nonparametric regression~\cite{Wang2005}; finite-sample PM forecasts~\cite{Guerra2023,Sanjeev2026,Vitral2024}. & Outside-in Borsuk--Ulam packing + median-of-means adjoint estimator give exact $h^{s+2}(\theta+h)=\sqrt{\log n/n}$ and pure-2D $(\log n/n)^{s/(2s+4)}$. & $n{=}2\text{k}\to 1\text{M}$ survey: $31.7\times$, $29.7\times$, $13.5\times$ lower RMSE; $z{=}5.43$ distance null. \\
+\bottomrule
+\end{tabular}
+\vspace{5pt}
+\caption{Summary of prior literature and main results across the four interlocked pillars of this paper. All exact integer, interval, and synthetic-survey checks are reproduced in the accompanying verification archive.}
+\label{tab:pillars}
+\end{table}
+
+\subsection{Exact Scope and Prior-Work Boundaries}
+\label{sec:boundaries}
+
+Three core mathematical questions have remained open across these four strategies:
+\begin{itemize}
+\item \emph{Dejonghe--Merritt~\cite{Dejonghe1992} Question~3 vs.\ Question~2:} In their foundational study, Dejonghe and Merritt~\cite{Dejonghe1992} (Introduction and \S5) distinguish \emph{Question~2}---whether the \emph{complete} projected velocity distribution $P(\vlos\mid p)$ uniquely determines $\Phi(r)$---from \emph{Question~3}---how tightly a \emph{finite} set of projected moment profiles constrains $\Phi(r)$---and stress in \S5 that Jeans-level solutions do not guarantee a nonnegative distribution function $f(E,L)\ge 0$. An~\cite{An2011} showed that separable augmented densities fix higher-order velocity-anisotropy ratios, and Merritt~\cite{Merritt2006} notes the generic expectation that finite moments leave potential degeneracies. Theorems~\ref{thm:nonident} and~\ref{thm:losminimax} constructively settle the finite-order, multi-population \emph{realizability} and \emph{minimax rate} problem on neighborhoods of Plummer equilibria with strictly positive self-consistent distribution functions $f_a(E,L^2)>0$ (contrasting with classical univariate deconvolution~\cite{Cavalier2008,Lounici2011}); we do \emph{not} claim to resolve Question~2 for complete velocity distributions (where full escape-energy support pins $\sqrt{2\Psi(p)}$ directly) or to characterize the feasible mass range for every arbitrary supplied galaxy.
+\item \emph{Core--cusp phase-space consistency:} An and Evans~\cite{An2006} proved the cusp slope--central anisotropy bound $\gamma_0\ge 2\beta_0$; An and Evans~\cite{An2009} and Evans, An, and Walker~\cite{Evans2009} analyzed central dispersions of cored tracers; Breddels and Helmi~\cite{Breddels2013} (\S2.2) embedded a massless Plummer tracer in a Hernquist~\cite{Hernquist1990} cusp with constant $\beta=-1/2$; S\'anchez Almeida, Plastino, and Trujillo~\cite{SanchezAlmeida2023} (Eqs.~25, 32 and Appendix~E) established isotropic central derivative exclusions for cored tracers in cusped halos; and Valenciano et al.~\cite{Valenciano2026} (Appendix~A) distinguished central spatial density slopes from logarithmic slopes and their projected signatures. Theorem~\ref{thm:corecusp} establishes the exact angular-regularity phase transition at $O(L^{2-\gamma})$ for every $0<\gamma<2$ and constructs self-consistent positive-DF core-vs-$1/r$-cusp twins matching both $\Sigma(p)$ and $Z(p)$ identically at every projected radius across arbitrary finite $J$ tracers---including a $+LE^8$ $1/r$-cusped continuum reproducing the \emph{exact textbook isotropic Plummer} light and LOS dispersion with strictly decreasing dark-matter density on both sides.
+\item \emph{Proper-motion inversion and minimax survey design:} Leonard and Merritt~\cite{Leonard1989} (\S IIa Eqs.~7a--c, 8--12 and \S IIb Eq.~6) proved exact pointwise two-component proper-motion profile inversion $(R,T)\mapsto M(r)$ without spectroscopy alongside global mass estimators. An, Evans, and Deason~\cite{An2012} (\S4 Eqs.~25a and 26) derived the global power-law radial Mellin moments and three-component moment consistency, which are the radial Mellin moments of our pointwise identity $Q=R+T-Z=2\int_p^\infty \nu g\sqrt{r^2-p^2}\,dr$. Cappellari~\cite{Cappellari2015} and Strigari et al.~\cite{Strigari2007} formulated the forward Abel integrals for $(Z,R,T)$, while Wang et al.~\cite{Wang2005} studied nonparametric shape-constrained estimation under isotropy. Theorems~\ref{thm:crossover} and~\ref{thm:finitestar} establish the closed-form single-direction Volterra inversion $U=H_\theta(D_\theta-Z)$, the fixed-Cartesian algebraic shortcut $Q=2D_{1/2}-Z$, the sharp uniform orientation crossover minimax law $h^{s+3/2}(\theta+h)=\epsilon$ proving a \emph{full-derivative advantage} of sky-radial, Cartesian, and pure 2D $(R,T)$ astrometry over sky-tangential astrometry, and matching finite-$n$ sample-complexity laws.
+\end{itemize}
+
+Figure~\ref{fig:before_after} illustrates the quantitative resolution, and Table~\ref{tab:pillars} summarizes our four interlocked pillars.
+
+\section{Mathematical Setup and Notation}
+\label{sec:setup}
+
+We set $G=1$ unless explicitly restored. In spherical symmetry, $r=|\bx|\ge 0$ denotes three-dimensional radius and $p\ge 0$ projected sky radius. A steady, nonrotating spherical galaxy has total gravitational potential $\Phi(r)$ with $\Phi(\infty)=0$, relative potential $\Psi(r)=-\Phi(r)>0$, inward acceleration $g(r)=\Phi'(r)=-\Psi'(r)>0$, enclosed mass $M(r)=r^2 g(r)$, and total gravitating density $\rhotot(r)=(g'(r)+2g(r)/r)/(4\pi)$.
+
+For each stellar tracer population $a$ with nonnegative phase-space distribution function $f_a(E,L)$ (vanishing for $E\le 0$), the intrinsic even velocity moment tensors of rank $2n$ ($n\ge 0$) are
+\[
+M_{a,n}(\bx) = \int_{\R^3} \bv^{\otimes(2n)}\, f_a\!\left(\Psi(r)-\frac{|\bv|^2}{2},\,|\bx\times\bv|\right)d^3\bv, \qquad M_{a,0}(\bx)=\nu_a(r).
+\]
+Integrating the stationary collisionless Boltzmann equation $\bv\cdot\nabla_\bx f_a - \nabla\Phi\cdot\nabla_\bv f_a = 0$ against rank-$(2n-1)$ velocity monomials yields the exact tensor Jeans hierarchy
+\begin{equation}
+\Div M_{a,n} \;=\; -(2n-1)\,\nabla\Phi \odot M_{a,n-1}, \qquad n \ge 1,
+\label{eq:jeans_tensor}
+\end{equation}
+where $\odot$ denotes the averaged symmetric tensor product and $\Div$ is one-index contraction with $\nabla_\bx$ (see~\cite{Sharafutdinov1994} for symmetric tensor calculus).
+
+For a fixed line of sight $\be_z$ and sky position $(p,0)$ (so $\bx=(p,0,z)$ with $r=\sqrt{p^2+z^2}$), define the orthonormal sky triad $\be_{\mathrm{los}}=(0,0,1)$, sky-radial $\be_R=(1,0,0)$, and sky-tangential $\be_T=(0,1,0)$. The projected surface density and uncentered projected second-moment (pressure) profiles are
+\[
+\Sigma(p) = \int_{-\infty}^\infty \nu(r)\,dz, \qquad
+Z(p) = \Sigma\langle\vlos^2\rangle(p), \qquad
+R(p) = \Sigma\langle v_R^2\rangle(p), \qquad
+T(p) = \Sigma\langle v_T^2\rangle(p).
+\]
+For a single sky-plane proper-motion direction tilted at constant angle $\alpha$ from $\be_R$, spherical symmetry eliminates cross terms $\langle v_R v_T\rangle = 0$, giving the directional projected pressure
+\[
+D_\theta(p) \;=\; \theta R(p) + (1-\theta) T(p), \qquad \theta = \cos^2\alpha \in [0,1].
+\]
+In particular, $\theta=1$ is purely sky-radial astrometry ($R$), $\theta=0$ is purely sky-tangential astrometry ($T$), and an azimuthal average over any \emph{fixed Cartesian sky axis} (such as Right Ascension alone or Declination alone) has $\theta=\frac{1}{2\pi}\int_0^{2\pi}\cos^2\phi\,d\phi = 1/2$, giving $D_{1/2}=(R+T)/2$. Throughout, we distinguish four symbols cleanly: $\SymD$ for the symmetrized gradient on symmetric tensors (\S\ref{sec:los}), $\Dtr(t)$ for the rational tracer density factor (\S\ref{sec:corecusp}), $D_\theta(p)$ for directional projected pressure (\S\S\ref{sec:crossover}--\ref{sec:finitestar}), and $\Dgal$ for kinematic distance (\S\S\ref{sec:numerics}--\ref{sec:discussion}).
+
+Our baseline system is the isotropic Plummer sphere with scale parameter $a\in[1-\delta,1]$ ($0<\delta<1$ small), baseline potential $\Psi_0(r)=u(r)=(1+r^2)^{-1/2}$, baseline force $g_0(r)=r(1+r^2)^{-3/2}$, and Plummer tracer density $\nu_a(r)=(r^2+a)^{-5/2}$ (total light $L_a = \int_0^\infty 2\pi p\,\Sigma_a(p)\,dp = 4\pi/(3a)$). For the shell theorems (Theorems~\ref{thm:nonident}, \ref{thm:losminimax}, \ref{thm:crossover}, and~\ref{thm:finitestar}), fix an interior annulus $[A,B]$ with $0<A<B$, an open subshell $(a_0,b_0)\Subset(A,B)$ with fixed collars, and an integer smoothness index $s\ge 2K+6$. Let $\calG_s(c)$ denote the class of smooth forces $g$ coinciding with $g_0$ outside $[A,B]$ and satisfying $\|g-g_0\|_{C^s([A,B])}\le c$ for a sufficiently small fixed constant $c>0$.
+
+Throughout Theorems~\ref{thm:losminimax}, \ref{thm:crossover}, and~\ref{thm:finitestar}, all minimax suprema over $g\in\calG_s(c)$ run implicitly over all admissible self-consistent equilibrium realizations $(g,\{f_a\},\fDM)$ with strictly positive, energy-monotone stellar distribution functions $f_a(E,L^2)>0$ on $E>0$ and nonnegative dark-matter remainder $\fDM(E,L)\ge 0$, together with all allowed deterministic map perturbations of uniform amplitude at most $\epsilon$ (for $\epsilon>0$ sufficiently small). Whenever an optimal-design minimax rate is stated over $J$ tracers, the outer infimum includes the choice of preselected tracer scale list $\{a_1,\dots,a_J\}\subset[1-\delta,1]$.
+
+\section{Exact Finite-Order Non-Identifiability and LOS-Only Minimax Laws}
+\label{sec:los}
+
+\needspace{5\baselineskip}
+\begin{theorem}[Arbitrary-Order, Multi-Population Physical Non-Identifiability]
+\label{thm:nonident}
+Fix any integer moment order $K\ge 1$ and any integer number of tracers $J\ge 1$ with distinct Plummer scales $a_1,\dots,a_J\in[1-\delta,1]$. For every $c>0$ sufficiently small, there exist pairs of distinct smooth forces $g^+,g^-\in\calG_s(c)$ (differing on $(a_0,b_0)$) realized by isolated, finite-mass, self-consistent spherical equilibria with:
+\begin{enumerate}
+\item strictly positive, energy-monotone Fricke~\cite{Fricke1952} distributions $f_a^\pm(E,L^2) = \sum_{j=0}^K L^{2j} F_{a,j}^\pm(E)$ satisfying $f_a^\pm>0$ and $\partial_E f_a^\pm>0$ throughout accessible bound phase space $E>0$ (and $f_a^\pm=0$ for $E\le 0$);
+\item positive total gravitating densities $\rhotot^\pm(r)>0$ that are strictly radially decreasing with identical total mass $\Mtot^\pm=1$, decomposed into positively weighted tracer populations plus a nonnegative dark-matter distribution function $\fDM^\pm(E,L)\ge 0$ (strictly positive on accessible bound energies);
+\item \emph{identical} surface densities $\Sigma_a^+(p)=\Sigma_a^-(p)$ and \emph{identical} projected LOS velocity moments $\Sigma_a^+\langle\vlos^{2n}\rangle^+(p)=\Sigma_a^-\langle\vlos^{2n}\rangle^-(p)$ for all $n=0,1,\dots,K$, all $p\ge 0$, and all $J$ tracers $a\in\{a_1,\dots,a_J\}$.
+\end{enumerate}
+Moreover, at a suitably chosen base $g_*\in\calG_s(c)$ independent of the requested jet list, any finite collection of interior force jets $\{g^{(m_i)}(r_i)\}_{i=1}^L$ ($r_i\in(a_0,b_0)$) may be varied freely by arbitrary sufficiently small amounts while preserving properties~(1)--(3) identically.
+\end{theorem}
+
+\begin{proof}
+We synthesize the four-stage constructive proof.
+
+\emph{Stage~1 (Annular symmetrized-gradient recursion):} Let $\SymD$ denote the symmetrized gradient on symmetric tensors. For any constant observing direction $\be_z$ and any symmetric $(2n-1)$-tensor $W_n(\bx)$, contracting $\SymD W_n$ with $\be_z^{\otimes(2n)}$ yields $\partial_z(W_n[\be_z^{\otimes(2n-1)}])$. Thus any compactly supported correction $\SymD W_n$ has identically zero LOS projection along every chord, including chords tangent to its support boundary.
+
+Starting from the baseline isotropic moments $M_{a,n}^0$ of $\nu_a$ in $\Psi_0$, set $M_{a,n}=M_{a,n}^0+\SymD W_{a,n}$ on $[A,B]$ for $g\in\calG_s(c)$ supported in $(a_0,b_0)$. Substituting into~\eqref{eq:jeans_tensor} yields the recursive system for $n=1,\dots,K$:
+\begin{equation}
+\Div(\SymD W_{a,n}) \;=\; -(2n-1)\big[\nabla\Phi\odot M_{a,n-1} - \nabla\Phi_0\odot M_{a,n-1}^0\big], \qquad W_{a,n}(B)=W_{a,n}'(B)=0.
+\label{eq:annular_ode}
+\end{equation}
+An $O(3)$-equivariant symmetric tensor of rank $2n-1$ has $n$ scalar radial coefficients in the polynomial basis $(\be_r\cdot\bu)^{2j+1}|\bu|^{2n-2-2j}$ ($j=0,\dots,n-1$). The principal radial symbol of $\Div\SymD$ has quadratic form $\|\be_r\odot W\|^2>0$ (polynomial multiplication by $\be_r\cdot\bu$ is injective), so~\eqref{eq:annular_ode} is a regular linear second-order ODE system at each $n$. In the outer collar $[b_0,B]$, $W_{a,n}\equiv 0$. At the inner radius $A$, recording the $2n$ terminal values and radial derivatives of $W_{a,n}$ for $n=1,\dots,K$ defines a smooth endpoint map $E_a(g)\in\R^{K(K+1)}$. By dominated integration of the isotropic baseline hierarchy and linear propagation in~\eqref{eq:annular_ode} at fixed $g$, $a\mapsto E_a(g)$ extends holomorphically and uniformly boundedly to a complex disk strictly containing $[1-\delta,1]$.
+
+\emph{Stage~2 (Smooth interior extension without artificial boundary constraints):} If $E_a(g^+)=E_a(g^-)$, uniqueness for~\eqref{eq:annular_ode} implies $W_{a,n}^+=W_{a,n}^-$ on the inner collar near $A$, so $M_{a,n}^+-M_{a,n}^-=\SymD(W_{a,n}^+-W_{a,n}^-)$ is compactly supported on $(A,B)$ without requiring $W_{a,n}^\pm(A)=0$. To extend $M_{a,n}^\pm$ smoothly to $r=0$ identically for both models, write $z=|\bx|^2/2$, $X=\bx\cdot\bu$, $U=|\bu|^2$, and expand $M_n=\sum_{j=0}^n m_j(z) X^{2j} U^{n-j}$. Because $\Div=(2n)^{-1}\nabla_\bx\cdot\nabla_\bu$, equating coefficients of $X^{2j+1}U^{n-1-j}$ in $2n\,\Div M_n$ gives, for $0\le j<n$,
+\begin{equation}
+2(n-j)m_j'(z) + 2(j+1)\big[(2n+2)m_{j+1}(z) + 2z m_{j+1}'(z)\big] \;=\; \mathrm{RHS}_{n,j}(z).
+\label{eq:interior_recursion}
+\end{equation}
+(Differentiating in $\bu$ yields terms proportional to $\bx$ and $\bu$, whose $\nabla_\bx$ contractions on $m_{j+1}$ produce coefficients $(3+2j+1)$ and $2(n-j-1)$, summing identically to $2n+2$.) Extending $m_n$ smoothly into the inner collar (integrating~\eqref{eq:annular_ode} slightly below $A$ and cutting off to its baseline value before $r=0$) and integrating~\eqref{eq:interior_recursion} downward from $j=n-1$ to $0$ (since $2(n-j)\ge 2$ never vanishes and $g_0/r=(1+2z)^{-3/2}$ is analytic at $z=0$) produces smooth interior tensors matching to all orders at $A$. Because $g=g_0$ on $[0,A]$ and the construction is linear and continuous in endpoint data, equal endpoints produce identical interiors, while endpoint differences $\le\eta$ produce interior and annular projected-moment discrepancies $O(\eta)$ uniformly for all $p\ge 0$ (including grazing tangencies, since annular boundary evaluations require no division by chord length).
+
+\emph{Stage~3 (Top-down fractional Abel lift to positive Fricke equilibria):} Seek a Fricke distribution $f_a(E,L^2)=\sum_{j=0}^K L^{2j} F_{a,j}(E)$ (vanishing for $E\le 0$). Contracting $M_{a,K}$ against the $K+1$ independent angular weights $|\bv|^{2K}\sin^{2i}\vartheta$ ($0\le i\le K$, $\vartheta$ the angle from $\be_r$) yields $\sum_{j=0}^K \mathrm{Gram}_{ij}\,r^{2j} H_{a,j}(\Psi(r))$, where $\mathrm{Gram}_{ij}=\int_{S^2}\sin^{2i+2j}\vartheta\,d\Omega$ is strictly positive definite and
+\begin{equation}
+H_{a,j}(y) \;=\; 2^{K+j+1/2}\int_0^y (y-E)^{K+j+1/2} F_{a,j}(E)\,dE.
+\label{eq:fricke_abel}
+\end{equation}
+Each tensor monomial $m_l X^{2l} U^{K-l}$ carries factor $r^{2l}$ and angular harmonics of degree $\le 2l$, so by $O(3)$-equivariance the inverse Gram coefficient at $\sin^{2j}\vartheta$ receives contributions only from $l\ge j$, ensuring $H_{a,j}(\Psi(r))$ is smooth in $z=r^2/2$ across $r=0$ with no $r^{-2j}$ singularity; since $d\Psi/dz=-g/r<0$ is bounded away from zero on bounded intervals, $\Delta H_{a,j}(y)$ is smooth in $y$ and vanishes identically for $y\le\Psi_0(B)$. Inverting~\eqref{eq:fricke_abel} on $\Delta H_{a,j}$ via half-order Abel integration followed by $K+j+2$ ordinary derivatives divided by $2^{K+j+1/2}\Gamma(K+j+3/2)$ loses at most $2K+3/2$ derivatives; since $s\ge 2K+6$, smallness of $\|g-g_0\|_{C^s}$ yields uniformly small $C^1$ corrections $\Delta F_{a,j}(E)$ supported on $E\ge\Psi_0(B)$.
+
+The isotropic baseline Plummer tracer density $\nu_a=\Psi_0^5[1-(1-a)\Psi_0^2]^{-5/2}$ has positive binomial expansion in $\Psi_0^2$, so ordinary Eddington inversion yields $F_{a,0}^0(E)\ge c_1 E^{7/2}$ and $(F_{a,0}^0)'(E)\ge c_2 E^{5/2}$ uniformly on $E>0$. Because $L$ is uniformly bounded on the corrected energy band $E\ge\Psi_0(B)$, sufficiently small $c>0$ preserves $f_a(E,L^2)>0$ and $\partial_E f_a>0$ everywhere on accessible $E>0$. By stationarity of $f_a(E,L^2)$ and injective multiplication by $\nabla\Phi\cdot\bu$ on $r>0$, descending~\eqref{eq:jeans_tensor} from $n=K$ down to $n=0$ recovers every prescribed lower moment tensor $M_{a,K-1},\dots,M_{a,0}=\nu_a$ identically (extending to $r=0$ by continuity).
+
+For self-consistent gravity, $\rhotot=(g'+2g/r)/(4\pi)$ stays positive, strictly radially decreasing, and equal in total mass for small $c$, with $\Delta\rhotot(\Psi)$ supported away from $\Psi=0$; Eddington inversion yields a positive isotropic total DF $f_{\mathrm{tot}}(E)$ dominating a positive multiple of $E^{7/2}$. Assigning sufficiently small positive stellar mass weights to the $J$ tracers and subtracting their DFs from $f_{\mathrm{tot}}(E)$ leaves a strictly positive dark-matter distribution $\fDM(E,L)\ge 0$ (which in general depends on both $E$ and $L$). No assertion of dynamical stability is made.
+
+\emph{Stage~4 (Borsuk--Ulam realization and prescribed force jets):} Stack $E_{a_1},\dots,E_{a_J}$ into $E(g)\in\R^d$ with $d=JK(K+1)$. Place $d+1$ disjoint smooth unit bumps $\psi_1,\dots,\psi_{d+1}$ of width $\asymp(d+1)^{-1}$ and amplitude $c_0(d+1)^{-s}$ inside $(a_0,b_0)$. On the boundary $\partial[-1,1]^{d+1}\cong S^d$, the continuous odd map $u\mapsto E(g_0+h(u))-E(g_0-h(u))$ vanishes at some $u_*$ by the Borsuk--Ulam theorem, producing $g^\pm=g_0\pm h(u_*)$ with $\|g^+-g^-\|_\infty\ge 2c_0(d+1)^{-s}$ and identical projected LOS moments through order $2K$. For prescribed jets, pick $g_*$ maximizing $\rank DE(g)$ locally; because the Fr\'echet derivative components of $E$ are integrals against smooth variation-of-constants kernels on $(a_0,b_0)$, no nonzero linear combination of point-supported jets lies in their span. Restricting to a finite-dimensional smooth slice spanning $\im DE(g_*)$ plus the requested jets, constant rank and the inverse function theorem vary the jets freely at fixed $E(g)$ (and fixed interior extension).
+\end{proof}
+
+\needspace{5\baselineskip}
+\begin{theorem}[Sharp LOS-Only Minimax Laws: Map Error and Finite-Star Sample Complexity]
+\label{thm:losminimax}
+Fix $K\ge 1$, $s\ge 2K+6$, and tracer budget $J\ge 1$ with preselected Plummer scales $a_1,\dots,a_J\in[1-\delta,1]$.
+\begin{enumerate}
+\item \emph{(Uniform map error $\epsilon$):} When conditional LOS moments through order $2K$ are observed with uniform deterministic error $\epsilon\ge 0$ (with exact known surface densities and $\log(1/0)=\infty$), the optimal-design minimax sup-norm force (and enclosed-mass) estimation error over $\calG_s(c)$ satisfies
+\begin{equation}
+\inf_{\hat{g}}\sup_{g\in\calG_s(c)} \|\hat{g}-g\|_{L^\infty([A,B])} \;=\; \Theta\!\left(\min\{J,\,\log(1/\epsilon)\}^{-s}\right),
+\label{eq:los_map_rate}
+\end{equation}
+where the lower bound holds for every predetermined scale design (even all $a\in[1-\delta,1]$ in the noise term), and the matching upper bound is achieved using \emph{only one global integrated projected dispersion per tracer} at Chebyshev nodes in $[1-\delta,1]$.
+\item \emph{(Finite-$n$ discrete-star LOS-only rate):} In the $n$-star bounded randomized second-moment experiment (each star observed at radius $p\sim p\Sigma_a(p)$ with independent Bernoulli mark of mean $\frac{1}{4}+\vlos^2/(2V^2)$, $V>v_{\mathrm{esc}}$), the minimax expected sup-norm force risk over optimally chosen scales satisfies
+\begin{equation}
+\inf_{\hat{g}}\sup_{g\in\calG_s(c)} \E\|\hat{g}-g\|_{L^\infty([A,B])} \;=\; \Theta\!\left(\min\{J,\,\log n\}^{-s}\right).
+\label{eq:los_star_rate}
+\end{equation}
+In particular, at fixed finite $J$, the LOS-only risk has a strictly positive floor $\Omega(J^{-s})$ regardless of how large $n$ grows; achieving the logarithmic rate $(\log n)^{-s}$ requires $J=\Omega(\log n)$ distinct populations.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+\emph{Lower bound (map error):} For fixed $J$, Stage~4 of Theorem~\ref{thm:nonident} gives separation $\Omega(J^{-s})$ even at $\epsilon=0$. For the noise term (even across the entire continuum $a\in[1-\delta,1]$), holomorphic boundedness of $a\mapsto E_a(g)$ on a disk strictly containing $[1-\delta,1]$ implies that matching the first $N$ Taylor coefficients of $E_a$ at the midpoint $a_*$ via the same odd Borsuk--Ulam construction (dimension $NK(K+1)$) forces $\sup_a |\Delta E_a|\le C\vartheta^N$ for fixed $\vartheta\in(0,1)$, hence uniform normalized profile discrepancy $O(\vartheta^N)$ by Stage~2. Taking $N=\lceil C_1\log(1/\epsilon)\rceil$ makes the midpoint of the two profiles $\epsilon$-close to both while keeping $\|g^+-g^-\|_\infty=\Omega(N^{-s})$.
+
+\emph{Upper bound (map error):} Integrating $Z_a(p)$ over the sky yields the exact global scalar virial integral $\int_0^\infty 2\pi p\,Z_a(p)\,dp=\frac{4\pi}{3}\int_0^\infty r^3\nu_a(r)g(r)\,dr$, perturbed by $O(\epsilon)$ uniformly in $a$. For two admissible forces, $V(a)=\int_A^B r^3\Delta g(r)(r^2+a)^{-5/2}\,dr$ is holomorphic and bounded on a fixed Bernstein ellipse $\calE_{\rho_0}$ around $[1-\delta,1]$. Taking $N=\min\{J,\lfloor c_0\log(1/\epsilon)\rfloor\}$ Chebyshev nodes ($N=J$ if $\epsilon=0$), polynomial interpolation bounds $|V(a)|\le O(N^2\rho^N\epsilon+(\rho/\rho_0)^N)$ on a smaller ellipse $\calE_\rho$ ($1<\rho<\rho_0$), which is exponentially small in $N$. Cauchy's integral formula bounds the Taylor derivatives at $a_*$ through order $\lfloor c_1 N\rfloor$, yielding exponentially small power moments of the transformed weight $w(x)=r^3\Delta g(r)(r^2+a_*)^{-5/2}|dr/dx|$ under $x=(r^2+a_*)^{-1}$. Extending $w$ by zero to a larger periodic interval in $C^s$, truncating Fourier exponentials at degree $\lfloor c_1 N\rfloor$ shows all Fourier coefficients up to frequency $c_2 N$ are exponentially small. Convolving with a smooth low-pass Fourier filter equal to $1$ near zero (vanishing moments $1,\dots,s-1$) incurs approximation error $O(N^{-s})$, proving $\|\Delta g\|_\infty=O(N^{-s})$.
+
+\emph{Finite-$n$ LOS-only rate~\eqref{eq:los_star_rate}:} Let each star $i=1,\dots,n$ be drawn from a preselected population of scale $a\in\{a_1,\dots,a_J\}$ with projected radius density $2\pi p\Sigma_a(p)/L_a$ ($L_a=4\pi/(3a)$) and independent Bernoulli mark of conditional mean $\frac{1}{4}+(\vlos/V)^{2j}/2$ for one order $j\in\{1,\dots,K\}$ (which may depend on $p,a$, and past observations, but not on the raw velocity). For the lower bound, on any fixed list of $\le J$ scales Theorem~\ref{thm:nonident} gives two equilibria with identical radius and conditional moment laws through order $2K$ and force separation $\ge c J^{-s}$, establishing the fixed-$J$ floor. For the logarithmic bound, matching the first $N=\lceil C\log n\rceil$ Taylor coefficients of $E_a$ gives alternatives separated by $\ge c N^{-s}$ whose normalized conditional moments differ uniformly by $\le c_0/\sqrt{n}$. Because the Bernoulli means stay bounded away from $0$ and $1$, each observation contributes Kullback--Leibler divergence $\le C_1 c_0^2/n$; by the chain rule (even under adaptive designs), the total $n$-star KL divergence is $\le C_1 c_0^2$, yielding $\Omega(N^{-s})$ by Pinsker's inequality and Le Cam two-point testing. For the matching upper bound, select $N=\min\{J,\max(1,\lfloor c\log n\rfloor)\}$ Chebyshev scales in $[1-\delta,1]$, allocate $\lfloor n/N\rfloor$ stars per scale at $j=1$, and average $2V^2(Y_i-\frac{1}{4})\cdot 3L_a/(4\pi)$ (equivalently raw $\vlos^2$) to form unbiased estimators of the global scalar virial integrals $\int r^3\nu_a g\,dr$. By Hoeffding's inequality and a union bound, all $N$ virial estimates lie within $n^{-1/4}$ of truth except on an event of probability $\le 2N\exp(-c_2\lfloor n/N\rfloor/\sqrt{n})$; selecting an approximate minimum-discrepancy force from a countable sup-dense subset of $\calG_s(c)$ feeds directly into the Chebyshev--Fourier map upper bound to achieve $O(N^{-s})$ expected sup risk.
+\end{proof}
+
+\section{Sharp Core--Cusp Angular-Regularity Threshold and Positive-DF Twins}
+\label{sec:corecusp}
+
+While Theorem~\ref{thm:nonident} operates on an interior shell $[A,B]$ without altering the central density slope, the astrophysical core--cusp problem asks whether a centrally cored halo ($\rho\to\rho_0>0$) and a centrally cusped halo ($\rho\sim c r^{-\gamma}$, $0<\gamma<2$) can share identical projected light and LOS velocity dispersion profiles under strict phase-space positivity $f(E,L)>0$. Theorem~\ref{thm:corecusp} establishes a sharp angular-regularity phase transition at $O(L^{2-\gamma})$ for \emph{every} $0<\gamma<2$ and constructs two explicit certified positive-DF core-vs-$1/r$-cusp families at the Navarro--Frenk--White (NFW)~\cite{Navarro1996} boundary $\gamma=1$.
+
+\needspace{5\baselineskip}
+\begin{theorem}[Sharp $O(L^{2-\gamma})$ Core--Cusp Threshold and Positive-DF Twins]
+\label{thm:corecusp}
+\leavevmode
+\begin{enumerate}
+\item \emph{(General $o(L^{2-\gamma})$ angular-regularity obstruction):} Suppose a spherical equilibrium has finite central potential $\Psi(0)<\infty$, radial phase-space density $f(E,0)$ bounded, continuous up to $\Psi(0)$, and strictly positive on an interval below $\Psi(0)$, together with uniform small-$L$ behavior $f(E,L)-f(E,0)=o(L^{2-\gamma})$ as $L\to 0^+$ (in particular, any isotropic DF or any regular polynomial in $L^2$ with bounded coefficients). If $\rhotot(r)\sim c r^{-\gamma}$ ($c>0$, $0<\gamma<2$), then $\nu(0)-\nu(r)\sim C r^{2-\gamma}$ with $C>0$, whereas for a finite central core ($\rhotot(r)=O(1)$) under the same regularity, $\nu(0)-\nu(r)=o(r^{2-\gamma})$. Consequently, no two equilibria in this regularity class---one cored, one $r^{-\gamma}$-cusped---can share even the same surface brightness $\Sigma(p)$.
+\item \emph{(Sharp attainment for every $0<\gamma<2$ at order $L^{2-\gamma}$):} For every fixed $0<\gamma<2$, setting $b=2-\gamma$, $k=b/2$, $c=b(b+3)/2$, and $n=5(b+3)/2$, there exists a pair of finite-mass self-consistent spherical equilibria---one with a Plummer core and one with central total density $\sim C_\gamma r^{-\gamma}$ (both total densities strictly decreasing, identical total mass)---with strictly positive stellar and dark-matter distribution functions, bounded continuous radial energy densities up to the central endpoint with positive radial support on $E>0$, uniform angular regularity $f(E,L)-f(E,0)=O(L^{2-\gamma})$ (nonvanishing at order $L^{2-\gamma}$ on the core side, so $o(L^{2-\gamma})$ fails), and \emph{identical} stellar surface brightness $\Sigma(p)$ and LOS velocity dispersion $Z(p)$ at every projected radius $p\ge 0$ (extending to arbitrary finite $J$ linearly independent tailored tracers at $K=1$).
+\item \emph{(Exact certified rational core-vs-$1/r$-cusp twins at $\gamma=1$, arbitrary finite $J$):} At the NFW-like boundary $\gamma=1$, let $u=(1+r^2)^{-1/2}$, $t=ru\in[0,1]$, $v=1-t^2=u^2$, $n=11$, and $\eta>0$. Give the cored potential $\Psi_0=u$ the tracer distribution
+\begin{equation}
+f_{\mathrm{core}}(E,L) \;=\; \frac{32\sqrt{2}}{7\pi^2}E^{7/2} - \frac{\eta\, n(n-1)(n-2)}{2\pi^2}\,L\,E^{n-3}, \qquad E>0,
+\label{eq:fcore}
+\end{equation}
+generating tracer density $\nu(r)=u^5\Dtr(t)$ with $\Dtr(t)=1-\eta n t v^2$ (finite nonzero central density with nonzero linear spatial slope) and pressures $P_r=u^6/6-\eta r u^n$, $P_t=u^6/6-\frac{3}{2}\eta r u^n$. Give the companion galaxy the isotropic pressure $P(r)=P_t(r)-w(r)$ ($w(r)=\frac{1}{2}\int_r^\infty(-\eta u(s)^n)\,ds$) and acceleration
+\begin{equation}
+g_1(r) \;=\; u^2 G(t), \qquad G(t) \;=\; t + \frac{\eta v^2(2-\frac{n}{2}t^2)}{\Dtr(t)}.
+\label{eq:g1_rational}
+\end{equation}
+Then for every sufficiently small $\eta>0$---and certified continuously for \emph{every} $0<\eta\le 1/20$ in exact bivariate integer arithmetic with explicit light-to-mass conversion coefficient $1/(400\pi)$---both galaxies are strictly positive, finite-mass, self-consistent equilibria with identical total mass $\Mtot=1$, strictly decreasing total densities ($4\pi\rho_0=3u^5$ cored vs.\ $4\pi\rho_1\sim 4\eta/t$ cusped, with $M_1(r)/M_0(r)=G(t)/t\to\infty$ as $r\to 0$), positive dark-matter remainder $\fDM^\pm\ge 0$, and \emph{identical} $\Sigma(p)$ and $Z(p)$ at every $p\ge 0$. Moreover, for any finite $J\ge 1$, adding $J-1$ linearly independent shell-perturbed tailored light profiles subject to two linear integral constraints per contrast yields $J$ simultaneous linearly independent positive tracers matching both $\Sigma_a(p)$ and $Z_a(p)$ identically across the pair at $K=1$.
+\item \emph{(Exact textbook isotropic Plummer light and dispersion in a $1/r$ cusp):} Let $\nu(r)=u^5$ (standard quadratic-core Plummer density), $\Sigma(p)=\frac{4}{3}(1+p^2)^{-2}$, and $Z(p)=\frac{\pi}{16}(1+p^2)^{-5/2}$ be the exact surface brightness and LOS pressure of the isotropic Plummer model. For $S(y)=\eta y^{11}$ with $\eta>0$ sufficiently small, let $\Psi$ solve the terminal-value ODE
+\begin{equation}
+-\Psi_r \;=\; g \;=\; \frac{g_0\nu + 2S(\Psi)}{\nu + \frac{1}{2}r S'(\Psi)}, \qquad \Psi(\infty)=0,
+\label{eq:plummer_ode}
+\end{equation}
+and endow the cusped halo with the explicitly positive angular component $+L S'''(E)/(2\pi^2)$ plus the isotropic Eddington component of density $N(r)=\nu(r)-r S'(\Psi(r))$. Then for all sufficiently small $\eta>0$, this defines a continuum of finite-mass $1/r$-cusped self-consistent equilibria ($4\pi\rho_1\sim 4\eta Y(0)^{11}/t$ where $Y(0)=\Psi(0)$, $M_1(r)/M_0(r)\to\infty$ as $r\to 0$) sharing the \emph{exact textbook isotropic Plummer $\Sigma(p)$ and $Z(p)$ at every $p\ge 0$}, with strictly positive stellar and dark DFs, positive central radial support $f(E,0)>0$, and \emph{strictly radially decreasing dark-matter density on both sides} (admitting arbitrary finite $J$ additional tailored populations).
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+\emph{Part~1 (Obstruction):} For $\rhotot(r)\sim c r^{-\gamma}$ ($0<\gamma<2$), Poisson's equation gives $\Psi(0)-\Psi(r)\sim\frac{4\pi c}{(3-\gamma)(2-\gamma)}r^{2-\gamma}$. Writing $N(y)=4\pi\sqrt{2}\int_0^y\sqrt{y-E}\,f(E,0)\,dE$, boundedness and positivity of $f(E,0)$ below $\Psi(0)$ ensure $0<N'(\Psi(0))<\infty$. Since local velocities are uniformly bounded by $\sqrt{2\Psi(0)}$, $L\le r\sqrt{2\Psi(0)}$, so $f(E,L)-f(E,0)=o(L^{2-\gamma})$ implies $\nu(r)=N(\Psi(r))+o(r^{2-\gamma})$. Thus $\nu(0)-\nu(r)\sim N'(\Psi(0))[\Psi(0)-\Psi(r)]\asymp r^{2-\gamma}$ in the cusp, whereas $\Psi(0)-\Psi(r)=O(r^2)$ gives $\nu(0)-\nu(r)=o(r^{2-\gamma})$ in the core. Since Abel inversion maps $\Sigma$ injectively to $\nu$, the two cannot share $\Sigma(p)$.
+
+\emph{Part~2 (All-$\gamma$ sharp attainment at order $L^{2-\gamma}$):} Fix $0<\gamma<2$ and set $b=2-\gamma$, $k=b/2$, $c=b(b+3)/2$, $n=5(b+3)/2$, so $nb=5c$ and $5(1+k)-(n-1)=-3/2$. Choose smooth $S(y)$ equal to $y^n$ near $y=1$ and vanishing below a fixed $y_0>0$, and define smooth bounded $F$ on $[0,1]$ by $(2\pi)^{3/2}2^k\Gamma(k+1)\,I^{k+5/2}F=S$ (inverted by $I^{4-k-5/2}$ followed by four derivatives). Direct integration shows $L^b F(E)$ contributes density $r^b S'(u)$, radial pressure $r^b S(u)$, and one-component transverse pressure $(1+k)r^b S(u)$. Giving the Plummer core $f_{\mathrm{core}}=\frac{32\sqrt{2}}{7\pi^2}E^{7/2}-\eta L^b F(E)$ preserves strict positivity for small $\eta>0$ (since $F$ is supported on $E\ge y_0$ with bounded accessible $L$) and yields $N=u^5-\eta r^b S'(u)$, $P_r=u^6/6-\eta r^b S(u)$, $P_t=u^6/6-(1+k)\eta r^b S(u)$. Setting $w(r)=-k\eta\int_r^\infty s^{b-1}S(u(s))\,ds$ and isotropic cusp pressure $P=P_t-w$ gives $P_r-P_t=rw'$ and $M_1^{\mathrm{core}}-M_1^{\mathrm{cusp}}=\SymD(\bx w)$ with $\bx w\in C^1$ at $0$ (even for $b<1$, as $rw'=O(r^b)$ and $w(0)$ is finite), ensuring exact LOS equality at every $p\ge 0$ (stationarity holds along nonradial orbits and in the weak collisionless sense, as radial orbits have zero phase volume and $g\in L^1_{\mathrm{loc}}$). Define $g=-P'/N$ and $\Psi(r)=\int_r^\infty g(s)\,ds$. Away from $r=0$, the perturbation is smooth and compactly supported, so all signs persist for small $\eta$. Near $r=0$ where $S=u^n$, let $X=r^2u^2$, $A=\eta r^b u^{n-6}$, $\tau=rg$, and dot denote $r\,d/dr$. Direct differentiation gives $N=u^5(1-nA)$, $\tau=u[X+cA-(1+k)nXA]/(1-nA)$ (since $(1+k)b+k=c$), and $-\dot{N}=u^5[5X+nbA-n(n-1)XA]$. Substituting $nb=5c$ and $n(n-1)=5(1+k)n+3n/2$ yields the exact cancellation
+\[
+N_\Psi \;=\; -\frac{\dot{N}}{\tau} \;=\; u^4(1-nA)\!\left[5 - \frac{3n/2}{\frac{1}{A}+\frac{c}{X}-(1+k)n}\right].
+\]
+Near $r=0$, both $X$ and $A$ strictly increase ($\dot{X}=2X(1-X)$, $\dot{A}=A[b-(n-6)X]$), so every factor is positive and strictly decreasing, giving $N_\Psi>0$ and $N_{\Psi\Psi}>0$; moreover, $(1/A+c/X)^{-1}=O(\min\{A,X\})$ has dot-derivative $O(X+A)$, so dividing by $\tau\asymp X+A$ keeps $N_{\Psi\Psi}$ bounded right up to $r=0$, guaranteeing a continuous bounded isotropic stellar Eddington DF through the central endpoint. For gravity, $4\pi\rho=(\tau+\dot{\tau})/r^2=3u^5+\eta r^{-\gamma}H(X,A)$ with $H$ smooth and $H(0,0)=(1+b)c>0$. Setting $L_1=\dot{\tau}/\tau$ and taking the unperturbed Plummer baseline $\tau_0=rg_0=uX$ with logarithmic derivative $L_0=\dot{\tau}_0/\tau_0=2-3X$, we have $\tau-\tau_0=uA(c-knX)/(1-nA)=O(A)$ and $\dot{\tau}-\dot{\tau}_0=O(A)$, hence $L_1-L_0=[\dot{(\tau-\tau_0)}-L_0(\tau-\tau_0)]/\tau=O(A/(X+A))$. The sign of $\rho_{\Psi\Psi}$ is that of $\ddot{\rho}-\dot{\rho}L_1$: for $\rho_0=3u^5/(4\pi)$, $\dot{\rho}_0=-5X\rho_0$ and $\ddot{\rho}_0=(35X^2-10X)\rho_0$, so $\ddot{\rho}_0-L_0\dot{\rho}_0=20X^2\rho_0\ge 0$ and the shift contributes at worst $\ddot{\rho}_0-\dot{\rho}_0 L_1\ge -CA$, while the cusp term contributes $\eta r^{-\gamma}[(\gamma^2+\gamma L_1)H+\ddot{H}-(2\gamma+L_1)\dot{H}]\ge c_1\eta r^{-\gamma}$, outweighing $-CA$ by a factor $r^{-2}$ uniformly near $0$. Hence $\rho_{\Psi\Psi}>0$ (diverging at $r=0$), dominating a positive multiple of $N_{\Psi\Psi}$ everywhere and leaving a positive dark remainder after subtracting a sufficiently small luminous mass weight, with arbitrary finite $J$ annular tailored tracers added identically as in Part~3.
+
+\emph{Part~3 (Rational $O(L)$-on-core pair and exact certificate recipe):} Direct velocity integration of $L F(E)$ gives density $2\pi^2 r\int_0^u(u-E)F(E)\,dE$, radial pressure $\pi^2 r\int_0^u(u-E)^2 F(E)\,dE$, and one-component transverse pressure $\frac{3}{2}$ times radial pressure. Substituting~\eqref{eq:fcore} yields $\nu=u^5\Dtr(t)$, $P_r=P_0+rP_1$, $P_t=P_0+\frac{3}{2}rP_1$ ($P_1=-\eta u^n$). With $w(r)=\frac{1}{2}\int_r^\infty P_1(s)\,ds$, we have $P_r-P_t=rw'$, so $M_1^{\mathrm{core}}-M_1^{\mathrm{cusp}}=\SymD(\bx w)$ has identically zero LOS projection (including $p=0$, as $\bx w\in C^1$ at $0$ and decays rapidly). Direct differentiation gives $-P'/\nu=u^2 G(t)$ as in~\eqref{eq:g1_rational}. For positivity of $f_{\mathrm{core}}$ on $E>0$ at $n=11$, $LE^{9/2}\le\sqrt{2}t(1-t^2)^2 x^{9/2}\sqrt{1-x}$ ($x=E/u$), maximized at $t=1/\sqrt{5}$, $x=9/10$ ($<0.081$), ensuring $f_{\mathrm{core}}>0$ and $\partial_E f_{\mathrm{core}}>0$ even at $\eta=1/20$.
+
+For any density $F=u^5 B(t)$ in potential $\Psi_1$ ($dt/dr=u^3$, $d/d\Psi_1=-(u/G)\,d/dt$), denoting $t$-derivatives by primes and writing $C=5tB-vB'$ and $H=4tCG+v(CG'-C'G)$ gives
+\begin{equation}
+-\frac{dF}{dt} = u^3 C, \qquad -\frac{dF}{dr} = u^6 C, \qquad \frac{dF}{d\Psi_1} = \frac{u^4 C}{G}, \qquad \frac{d^2 F}{d\Psi_1^2} = \frac{u^3 H}{G^3}.
+\label{eq:eddington_t}
+\end{equation}
+Since $F$ and $dF/d\Psi_1$ vanish at $\Psi_1=0$, strict positivity of $\Dtr,G,B,C,H$ on $(0,1)$ certifies strict monotonicity in $r$ and strict Eddington positivity for both tracer ($B=\Dtr$) and total mass ($B=2G/t+G'$). At $\eta=0$, $(B,C,H)=(b,5bt,20bt^3)$ ($b=1,3$); at $t=0$, first-order $\eta$-derivatives of $C_{\mathrm{tr}}$ and $H_{\mathrm{tr}}$ are $n=11$ and $n-10=+1>0$, while for total mass $B_{\mathrm{tot}}=3+4\eta/t+\eta b_1$ yields singular positive terms $\ge c\eta/t^2$ in $H_{\mathrm{tot}}$ dominating $O(\eta)$ errors near $t=0$. Hence all signs hold uniformly for small $\eta>0$, and at explicit rational $\eta$ clearing positive denominators reduces certification to zero-root isolation on $(0,1)$ in $\Z[t]$ (or bivariate integer tensor-Bernstein positivity on $(t,20\eta)\in(0,1]^2$). Positive dark remainder follows by comparing $H_{\mathrm{tot}}/H_{\mathrm{tr}}$ and assigning small stellar mass weight. For $J$ independent tracers, perturbing $\nu$ by smooth annular bumps $b$ satisfying $\int r^3 b(g_0-g_1)\,dr=\int b(g_0-g_1)\,dr=0$ keeps $w_b=w_b'=0$ below the annulus (via $(r^4 w_b')'=-r^3 b(g_0-g_1)$) and lifts cleanly to positive rank-2 Fricke corrections in the core and Eddington corrections in the cusp.
+
+\emph{Part~4 (Exact textbook Plummer $+LE^8$ cusp continuum):} Write $\Psi=uY(t)$, $g=u^2 G(t)$, $Y=1+\eta v^2 Z(t)$. Equation~\eqref{eq:plummer_ode} becomes $G=tY-vY'=t+\eta v^2 B(t,Y,\eta)$ with $B=(2Y^{11}-\frac{11}{2}t^2 Y^{10})/(1+\frac{11}{2}\eta t v^2 Y^{10})$, equivalently the fixed-point integral equation
+\begin{align*}
+Z(t) &\;=\; v(t)^{-5/2}\int_t^1 v(a)^{3/2} B\big(a,1+\eta v(a)^2 Z(a),\eta\big)\,da \\
+&\;=\; \int_0^1 \frac{(1-b)^{3/2}(1+a)^{3/2}}{(1+t)^{5/2}} B\big(a,1+\eta v(a)^2 Z(a),\eta\big)\,db
+\end{align*}
+($a=t+(1-t)b$), which is a smooth contraction on $C^5[0,1]$ for small $|\eta|$, giving $Y=1+O(\eta)$ in $C^5$ with $G(1)=1$, $G(0)=2\eta Y(0)^{11}$. With isotropic density $N=\nu-rS'(\Psi)=u^5(1-11\eta t v^2 Y^{10})$ and positive angular term $+LS'''(E)/(2\pi^2)$ (yielding density $rS'(\Psi)$, radial pressure $rS(\Psi)$, and tangential pressure $\frac{3}{2}rS(\Psi)$), total density is identically $\nu=u^5$. Defining the positive auxiliary function $w_{\mathrm{P}}(r)=\frac{1}{2}\int_r^\infty S(\Psi(s))\,ds$ (distinct from the negative $w(r)$ in Part~3), direct differentiation gives $(P_t-w_{\mathrm{P}})_r=-g(\nu+\frac{1}{2}rS')+2S=-g_0\nu=(P_0)_r$, hence $P_t-P_0=w_{\mathrm{P}}$, $P_r-P_t=r(w_{\mathrm{P}})_r$, and $M_1^{\mathrm{cusp}}-M_1^{\mathrm{Plummer}}=\SymD(\bx w_{\mathrm{P}})$ with exact LOS equality at every $p\ge 0$. Applying~\eqref{eq:eddington_t} to $B_N$ and $B_\rho=2G/t+G'$ gives the identical central convexity margin $\partial_\eta H_N(0)|_{\eta=0}=11-10=+1>0$ and singular positive $H_\rho\ge c\eta/t^2$ near $t=0$. Finally, on accessible bound orbits $r\Psi=tY$ is bounded, so $L\le r\sqrt{2\Psi}\le C E^{-1/2}$ and $LE^8\le C E^{15/2}\le C' E^{7/2}$ is dominated throughout by the total isotropic DF, while $C_\rho/(5t)\to\infty$ as $t\to 0$ ensures $\rho_{\mathrm{DM}}=\rho-\lambda_*\nu$ remains strictly decreasing in $r$ on both sides for sufficiently small luminous fraction $\lambda_*>0$.
+\end{proof}
+
+
+\section{Single-Direction Proper-Motion Orientation Crossover Law}
+\label{sec:crossover}
+
+We now show that adding a \emph{single} sky-plane proper-motion orientation $D_\theta(p)=\theta R(p)+(1-\theta)T(p)$ ($\theta=\cos^2\alpha\in[0,1]$) completely breaks the LOS mass--anisotropy degeneracy in closed form---and exhibits a sharp one-derivative orientation phase transition between purely sky-tangential astrometry ($\theta=0$) and any orientation with a nonzero sky-radial component ($\theta\in(0,1]$, including a single fixed Cartesian axis $\theta=1/2$, or pure 2D proper motions $(R,T)$ without spectroscopy; illustrated in Figure~\ref{fig:crossover}).
+
+\needspace{5\baselineskip}
+\begin{theorem}[Exact Projected-Jeans Closure and Uniform Orientation Crossover Law]
+\label{thm:crossover}
+Let $Z,R,T$ be the LOS, sky-radial, and sky-tangential projected pressures of a spherical equilibrium, and let $D_\theta=\theta R+(1-\theta)T$ ($\theta=\cos^2\alpha\in[0,1]$).
+\begin{enumerate}
+\item \emph{(Exact Projected-Jeans Identities and Single-Direction Inversion):} Everywhere on $p>0$,
+\begin{equation}
+R(p) - T(p) \;=\; p\,(T(p)-Z(p))', \qquad
+R'(p) + \frac{R(p)-T(p)}{p} \;=\; -p\,\calA\!\left[\frac{\nu g}{r}\right]\!(p),
+\label{eq:proj_jeans}
+\end{equation}
+where $\calA[f](p)=2\int_p^\infty \frac{r f(r)}{\sqrt{r^2-p^2}}\,dr$. Consequently, the anisotropy-free scalar pressure $Q:=R+T-Z$ (whose radial Mellin moments yield the global identities of~\cite{An2012,Leonard1989}) satisfies
+\begin{equation}
+Q(p) \;=\; 2\int_p^\infty \nu(r) g(r)\sqrt{r^2-p^2}\,dr, \qquad
+Q'(p) \;=\; -p\,\calA\!\left[\frac{\nu g}{r}\right]\!(p).
+\label{eq:Q_int}
+\end{equation}
+Setting $U=T-Z$, at $\theta=0$ we have directly $U=D_0-Z$ and $Q=Z+2U+pU'$. For any $\theta\in(0,1]$, the bounded Volterra contraction $H_\theta F(p)=\int_0^1 F(p t^\theta)\,dt$ recovers $U=H_\theta(D_\theta-Z)$ and $Q=Z+2U+(D_\theta-Z-U)/\theta$. In particular:
+\begin{itemize}
+\item At $\theta=1/2$ (azimuthal average of a \emph{single fixed Cartesian sky direction}), $U$ cancels algebraically: $Q(p)=2D_{1/2}(p)-Z(p)$ directly.
+\item For \emph{pure 2D proper motions $(R,T)$ without LOS spectroscopy}, $Q(p)=R(p)-\int_p^\infty \frac{R(t)-T(t)}{t}\,dt$.
+\end{itemize}
+\item \emph{(Uniform Orientation Crossover Minimax Law):} Fix $K\ge 1$, $s\ge 2K+6$, and a reference tracer $a_*$ among $J$ Plummer tracers in $[1-\delta,1]$. Observe all conditional LOS moments through order $2K$ across all $J$ tracers and the conditional directional second moment $D_\theta/\Sigma_{a_*}$ for the reference tracer, each with uniform deterministic error $\epsilon>0$ sufficiently small (and known exact surface densities). Uniformly over $\theta\in[0,1]$ and $J\ge 1$, the minimax sup-norm force (and enclosed-mass) estimation error over $\calG_s(c)$ satisfies
+\begin{equation}
+\inf_{\hat{g}}\sup_{g\in\calG_s(c)} \|\hat{g}-g\|_{L^\infty([A,B])} \;=\; \Theta(h^s), \qquad\text{where } h^{s+3/2}(\theta+h)=\epsilon.
+\label{eq:crossover_map}
+\end{equation}
+The same lower bound holds at fixed finite $J$ even when LOS profiles are observed noiselessly; with noiseless LOS and growing $J$, the optimal rate is $\Theta(\min\{1/J,h\}^s)$. In particular:
+\begin{itemize}
+\item Purely sky-tangential astrometry ($\theta=0$): $\Theta(\epsilon^{s/(s+5/2)})$ ($5/2$-derivative ill-posedness).
+\item Any fixed nonzero sky-radial alignment ($\theta\in(0,1]$, including $\theta=1$ radial and $\theta=1/2$ Cartesian)---or pure 2D astrometry $(R,T)$ with zero spectroscopy: $\Theta(\epsilon^{s/(s+3/2)})$ ($3/2$-derivative ill-posedness, strictly \emph{one full derivative faster} than $\theta=0$).
+\end{itemize}
+\end{enumerate}
+\end{theorem}
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+  width=0.86\textwidth,
+  height=5.15cm,
+  xmode=log,
+  ymode=log,
+  xmin=0.024, xmax=0.30,
+  ymin=1.5e-9, ymax=3.5e-2,
+  xtick={0.03,0.06,0.12,0.24},
+  xticklabels={$0.03$,$0.06$,$0.12$,$0.24$},
+  ytick={1e-8,1e-6,1e-4,1e-2},
+  xlabel={Force-bump width $\ell$ (log scale; $s{=}3$, LOS signal $|\Delta Z| \le 1.23{\times}10^{-17}$)},
+  ylabel={PM signal $\max|\Delta D_\theta|$},
+  xlabel style={font=\scriptsize},
+  ylabel style={font=\scriptsize},
+  tick label style={font=\scriptsize},
+  grid=both,
+  major grid style={gray!22},
+  minor grid style={gray!10},
+  legend columns=2,
+  legend style={at={(0.5,-0.29)}, anchor=north, font=\scriptsize, cells={anchor=west}, column sep=8pt, draw=gray!50, fill=white},
+  title style={font=\bfseries\footnotesize, at={(0.5,1.02)}, anchor=south},
+  title={Orientation scaling: radial \& Cartesian PM beat tangential by $1$ derivative}
+]
+  \addplot[very thick, curveBlue, mark=*, mark size=2.0pt] coordinates
+    {(0.24,1.3980e-2) (0.12,5.4089e-4) (0.06,2.2261e-5) (0.03,9.4815e-7)};
+  \addlegendentry{Sky-radial ($\theta{=}1$): $\propto\ell^{4.55}$ ($s{+}3/2$)}
+
+  \addplot[very thick, dashed, provedGreen, mark=square*, mark size=1.9pt, mark options={fill=white, draw=provedGreen, thick, solid}] coordinates
+    {(0.24,6.9214e-3) (0.12,2.6853e-4) (0.06,1.1089e-5) (0.03,4.7318e-7)};
+  \addlegendentry{Fixed Cartesian ($\theta{=}1/2$, algebraic): $\propto\ell^{4.55}$}
+
+  \addplot[very thick, dashdotted, curveOrange, mark=diamond*, mark size=2.1pt, mark options={solid}] coordinates
+    {(0.24,6.6362e-4) (0.12,2.5733e-5) (0.06,1.0685e-6) (0.03,4.5728e-8)};
+  \addlegendentry{Small radial tilt ($\theta{=}0.05$): $\propto\ell^{4.55}$}
+
+  \addplot[very thick, dotted, ruledRed, mark=triangle*, mark size=2.1pt, mark options={solid}] coordinates
+    {(0.24,3.2965e-4) (0.12,6.9641e-6) (0.06,1.5022e-7) (0.03,3.2783e-9)};
+  \addlegendentry{Pure tangential ($\theta{=}0$): $\propto\ell^{5.52}$ ($s{+}5/2$)}
+
+  \node[font=\bfseries\scriptsize, text=curveBlue!85!black, anchor=west, fill=white, fill opacity=0.90, text opacity=1, inner sep=1.5pt, align=left] at (axis cs:0.027,2.4e-3)
+    {Radial, Cartesian \& 2D PM:\\forward $\propto\ell^{4.55}$ ($s{+}3/2$); minimax $\Theta(\epsilon^{s/(s+3/2)})$};
+  \node[font=\bfseries\scriptsize, text=ruledRed, anchor=east, fill=white, fill opacity=0.90, text opacity=1, inner sep=1.5pt, align=right] at (axis cs:0.285,1.2e-8)
+    {Tangential-only penalty ($1$ full derivative):\\forward $\propto\ell^{5.52}$ ($s{+}5/2$); minimax $\Theta(\epsilon^{s/(s+5/2)})$};
+\end{axis}
+\end{tikzpicture}
+\caption{Width-halving orientation crossover test of Theorem~\ref{thm:crossover} across zero-integral force bumps at $s=3$ (LOS mismatch $|\Delta Z|\le 1.23\times 10^{-17}$). Sky-radial ($\theta=1$), fixed-Cartesian ($\theta=1/2$, $Q=2D_{1/2}-Z$), and small-tilt ($\theta=0.05$) proper motions all follow forward signal scaling $\max|\Delta D_\theta|\propto \ell^{4.55}$ (theory $s+3/2=4.5$), strictly one full derivative slower in forward signal loss---hence one full derivative faster in minimax inversion---than purely sky-tangential proper motions ($\theta=0$, $\propto \ell^{5.52}$, theory $s+5/2=5.5$).}
+\label{fig:crossover}
+\end{figure}
+
+\begin{proof}
+\emph{Part~1 (Identities and closure):} Writing $M_1=P_t I+H\bx\bx^\top$ with $H=(P_r-P_t)/r^2$, we have $Z-T=2\int_p^\infty r H(r)\sqrt{r^2-p^2}\,dr$; differentiating in $p$ gives $(T-Z)'=2p\int_p^\infty r H(r)(r^2-p^2)^{-1/2}\,dr=(R-T)/p$ (pure geometry). Integrating the cylindrical $p$-component of $\Div M_1=-\nu\nabla\Phi$ over $z\in(-\infty,\infty)$ kills $\int\partial_z M_{pz}\,dz=0$ and gives the second identity of~\eqref{eq:proj_jeans}. Summing $R'+(T-Z)'=Q'$ and integrating from $p$ to $\infty$ yields~\eqref{eq:Q_int}. Since $D_\theta-Z=U+\theta p U'$ and $p^{1/\theta}U(p)\to 0$ as $p\to 0^+$ (as $U(0)$ is finite), integrating $(p^{1/\theta}U)'=\theta^{-1}p^{1/\theta-1}(D_\theta-Z)$ from $0$ to $p$ yields $U=H_\theta(D_\theta-Z)$ with $\|H_\theta\|_{L^\infty\to L^\infty}=1$. Substituting $pU'=(D_\theta-Z-U)/\theta$ into $Q=Z+2U+pU'$ gives the closed-form formula and its $\theta=1/2$ cancellation $Q=2D_{1/2}-Z$; integrating $(T-Z)'=(R-T)/p$ from $p$ to $\infty$ gives $Q=R-\int_p^\infty (R-T)(t)\,dt/t$.
+
+\emph{Part~2 (Upper bound via Riemann--Liouville adjoint kernel):} Set $x=p^2$, $y=r^2$, and $F(y)=\nu(\sqrt{y})g(\sqrt{y})/\sqrt{y}$. By~\eqref{eq:Q_int}, $Q(\sqrt{x})=\Gamma(3/2)(I_{\mathrm{right}}^{3/2}F)(x)$. Subtracting the known baseline leaves compactly supported $\Delta F$ on $[A^2,B^2]$. For an evaluation point $x_0\in[A^2,B^2]$, let $\kappa_h(y)$ be a smooth unit-integral kernel of width $h$ supported near $x_0$ with vanishing moments $1,\dots,s-1$, and define $\varphi=D_{\mathrm{left}}^{3/2}\kappa_h/\Gamma(3/2)$ where $D_{\mathrm{left}}^{3/2}=(d/dx)^2 I_{\mathrm{left}}^{1/2}$. By adjointness and the Riemann--Liouville semigroup, $\int\varphi(x)\,\Delta Q(\sqrt{x})\,dx=\int\kappa_h(y)\,\Delta F(y)\,dy$. Outside the support of $\kappa_h$, $\varphi$ vanishes below $x_0-h$ and decays as $O((x-x_0)^{-5/2})$ above $x_0+h$ (with $\varphi'=O((x-x_0)^{-7/2})$), so truncating $\varphi$ smoothly above $B^2$ leaves the pairing unchanged and yields $\|\varphi\|_{L^1}=O(h^{-3/2})$ and $\|\varphi'\|_{L^1}=O(h^{-5/2})$. For $\theta\ge h$, using $Q=Z+2U+(D_\theta-Z-U)/\theta$ gives sup-error cost $O(\epsilon\theta^{-1}h^{-3/2})$; for $\theta<h$, integrating $pU'$ by parts onto the smooth compactly supported test $\tilde{\varphi}(p)=2p\varphi(p^2)$ gives cost $O(\epsilon h^{-5/2})$. Combining with the $O(h^s)$ bias yields $\inf_h(h^s+\epsilon h^{-3/2}\min\{\theta^{-1},h^{-1}\})=O(h^s)$ at $h^{s+3/2}(\theta+h)=\epsilon$. For pure $(R,T)$, conditional error $\epsilon$ makes $(R-T)/t$ integrable against $\Sigma$, and because $\varphi(p^2)$ is supported strictly away from $p=0$ (on $[A^2/2,\infty)$), $\int_p^\infty \Sigma(t)\,dt/t=O(1)$ uniformly on $\supp(\varphi)$, giving $O(\epsilon h^{-3/2})$ and $\theta=1$.
+
+\emph{Part~3 (Matching positive-DF lower bound):} Let $N=J$ (exact LOS) or $N=\min\{J,\lceil C\log(1/\epsilon)\rceil\}$ (noisy LOS), $d=NK(K+1)$. Pack $d+1$ disjoint cells of common width $\ell=c_1\min\{h,1/N\}$ separated by $\ge\ell$ inside $(a_0,b_0)$, with $w_i(r)=c_0\ell^{s+2}b((r-r_i)/\ell)$ where $b\in C_c^\infty(0,1)$ is nonzero with $\int b=0$. For $u\in\partial[-1,1]^{d+1}$, set $w=\sum_i u_i w_i$ and $\delta g=-(r w''+4w')/\nu_{a_*}$. Then $\|\delta g\|_{C^s}=O(c_0)$ and $\|\delta g\|_\infty\ge c_2\ell^s$, while the reference tracer satisfies $W_{a_*,1}=\pm\bx w$ identically (compactly supported, zero interior correction). By Borsuk--Ulam (matching $d$ endpoint or Taylor coordinates as in Theorems~\ref{thm:nonident}--\ref{thm:losminimax}), $g_0\pm\delta g$ lift to strictly positive Fricke equilibria matching all LOS maps to within $O(\epsilon)$ (or $0$ if exact). For the reference tracer, $\Delta T=\calA[w]$ and $\Delta R=\calA[w]+p(\calA[w])'$. Cells within $2\ell$ of $p$ contribute $O(\ell^{s+5/2})$ to $\Delta T$ and $O(\ell^{s+3/2})$ to $\Delta R$ by integrability; cells at distance $m\ell$ ($m\ge 2$) gain a cancellation factor $O(m^{-3/2})$ from $\int b=\int b'=0$ against the kernel derivative $O((m\ell)^{-3/2})$, summing to the same uniform bounds over all $p\ge 0$. Hence $\|\Delta D_\theta/\Sigma_{a_*}\|_\infty=O(\ell^{s+3/2}(\theta+\ell))\le\epsilon$, giving the exact matching lower bound~\eqref{eq:crossover_map}.
+\end{proof}
+
+\section{Sharp Finite-Star Sample-Complexity Law}
+\label{sec:finitestar}
+
+Real astrometric catalogs observe $n$ discrete stars rather than deterministic continuous maps. Theorem~\ref{thm:finitestar} establishes the exact finite-sample minimax orientation law and proves that pure 2D proper motions without spectroscopy attain the identical optimal finite-$n$ rate.
+
+\needspace{5\baselineskip}
+\begin{theorem}[Exact Discrete-Star Minimax Orientation Law]
+\label{thm:finitestar}
+Fix finite $K\ge 1$, $J\ge 1$, and $s\ge 2K+6$. Observe $n$ independent reference-tracer stars with radii $p_i$ drawn from density proportional to $p\Sigma_{a_*}(p)$ and bounded randomized directional second-moment marks $Y_i\in\{0,1\}$ with $\Prob(Y_i=1\mid p_i,v_{D,i})=\frac{1}{4}+v_{D,i}^2/(2V^2)$ ($V>v_{\mathrm{esc}}$), together with either exact LOS moment profiles through order $2K$ or an independent $n$-star randomized second-moment sample for $Z$ (and any further LOS randomizations depending only on finite moments through $2K$ and known surface densities). Uniformly over $\theta\in[0,1]$, the minimax expected sup-norm force (and enclosed-mass) risk satisfies
+\begin{equation}
+\inf_{\hat{g}}\sup_{g\in\calG_s(c)} \E\|\hat{g}-g\|_{L^\infty([A,B])} \;=\; \Theta(h^s), \qquad\text{where } h^{s+2}(\theta+h)=\sqrt{\frac{\log n}{n}}.
+\label{eq:finitestar_rate}
+\end{equation}
+The upper bound holds identically for raw bounded squared velocities $v_{D,i}^2$ without randomization; the lower bound is stated specifically for the randomized second-moment channel (and holds identically under Gaussian white noise of level $n^{-1/2}$ on bounded radial windows). Moreover, for \emph{pure two-component proper motions $(R,T)$ without LOS spectroscopy} on a single fixed tracer (allocating a fixed positive fraction of $n$ stars to each component at $j=1$), the minimax expected sup force risk is
+\begin{equation}
+\inf_{\hat{g}}\sup_{g\in\calG_s(c)} \E\|\hat{g}-g\|_{L^\infty([A,B])} \;=\; \Theta\!\left(\!\left(\frac{\log n}{n}\right)^{\!s/(2s+4)}\right),
+\label{eq:pure2d_rate}
+\end{equation}
+even when the lower bound additionally grants exact noiseless LOS moment maps through order $2K$ across any fixed finite $J$ tracers.
+\end{theorem}
+
+\begin{proof}
+\emph{Upper bound (Median-of-means adjoint kernel estimator):} Write the linear functional of Theorem~\ref{thm:crossover} as $\int k(p)D_\theta(p)\,dp+\int\tilde{k}(p)Z(p)\,dp$ by transferring $H_\theta$ to its formal adjoint
+\[
+(H_\theta^*\psi)(p) \;=\; \int_p^\infty \frac{p^{1/\theta-1}}{\theta q^{1/\theta}}\,\psi(q)\,dq \;=\; \int_0^1 t^{-\theta}\psi(p t^{-\theta})\,dt.
+\]
+By Minkowski's inequality, $\|H_\theta^*\|_{L^2\to L^2}\le\int_0^1 t^{-\theta/2}\,dt\le 2$ uniformly in $\theta\in(0,1]$. For $\psi$ supported on $[a,b]\subset(0,\infty)$ with $\|\psi\|_{L^1}=O(h^{-3/2})$, $\|\psi\|_{L^2}=O(h^{-2})$, and $\|\psi'\|_{L^2}=O(h^{-3})$, set $L=(\theta+h)^{-1}$. Using the derivative-free representation when $\theta\ge h$ and integrating by parts when $\theta<h$, the adjoint kernel satisfies $\|k\|_{L^2([a/2,\infty))}=O(Lh^{-2})$. Below $a/2$, the kernel $\frac{p^{1/\theta-1}}{\theta q^{1/\theta}}$ and its $q$-derivative are uniformly bounded in $\theta\in(0,1]$ (since $u\,2^{-(u-1)}\le 2$ and $u^2 2^{-(u-1)}\le 3$ for all $u=1/\theta\ge 1$), giving $|k(p)|=O(Lh^{-3/2})$ uniformly on $(0,a/2]$.
+
+Truncating the inner integral at $p_0=h^{s+3/2}/L$ incurs bias $\le p_0\cdot O(Lh^{-3/2})=O(h^s)$. Because the star radius has density $2\pi p\,\Sigma_{a_*}(p)/L_{a_*}$ ($L_{a_*}=\int_0^\infty 2\pi p\,\Sigma_{a_*}(p)\,dp$) and the Bernoulli mark $Y_i\in\{0,1\}$ satisfies $\E[2V^2(Y_i-1/4)\mid p_i]=D_\theta(p_i)/\Sigma_{a_*}(p_i)$, the debiased score
+\[
+S_i \;=\; \mathbf{1}_{\{p_i\ge p_0\}}\,\frac{L_{a_*}}{2\pi}\,\frac{k(p_i)}{p_i}\cdot 2V^2\!\left(Y_i-\frac{1}{4}\right)
+\]
+is unbiased for $\int_{p_0}^\infty k(p)D_\theta(p)\,dp$, and its per-draw variance is bounded above by
+\[
+\Var(S_i) \;\le\; C\int_{p_0}^\infty \frac{k(p)^2}{p}\,\Sigma_{a_*}(p)\,dp \;=\; O\!\left(L^2 h^{-4} + L^2 h^{-3}\log(1/p_0)\right) \;=\; O(L^2 h^{-4}).
+\]
+Partitioning the $n$ stars into $G=\lceil C\log n\rceil$ equal groups (taking an odd number of groups) and taking the groupwise median-of-means estimator at each point of a polynomial-size grid (spacing $\le h^s$), Chebyshev's inequality on each group and a union bound yield uniform stochastic error $O(L h^{-2}\sqrt{\log n/n})$ with failure probability $O(n^{-s})$. When $Z$ is likewise estimated from an independent $n$-star sample rather than observed noiselessly, its adjoint kernel $\tilde{k}(p)$ satisfies the identical $L^2([a/2,\infty))$ and $(0,a/2]$ bounds as $k(p)$, contributing the same order of error. Clipping to the bounded range of $\calG_s(c)$ and balancing $h^s=L h^{-2}\sqrt{\log n/n}$ gives~\eqref{eq:finitestar_rate}.
+
+\emph{Lower bound (Outside-in sequential Borsuk--Ulam packing and Fano's inequality):} Pack $m\asymp h^{-1}$ disjoint macro-cells inside $(a_0,b_0)$, each containing $d+1$ sub-bumps ($d=JK(K+1)$ fixed). Applying the Borsuk--Ulam theorem \emph{sequentially from the outermost cell inward}---using the common incoming values of all $(W_{a,n},W_{a,n}')$ from the already-frozen outer cells as initial data for the next cell---yields a pair of opposite sign choices in each cell producing identical outgoing values. Freezing all $m$ cells generates $2^m$ distinct forces $g_\sigma\in\calG_s(c)$ ($\sigma\in\{\pm 1\}^m$) with \emph{identical} terminal data at $A$ (hence identical full finite LOS profiles through order $2K$ for all $J$ tracers) and $W_{a_*,1}=\sum_{k=1}^m \sigma_k\bx w^{(k)}$.
+
+Compare the all-plus equilibrium $g_{(+,\dots,+)}$ against the $m$ single-cell-flipped alternatives $g^{(k)}$ ($k=1,\dots,m$). Each has sup separation $\|g^{(k)}-g_+\|_\infty\ge c h^s$, while its directional profile change $\Delta D_\theta^{(k)}$ has magnitude $O(h^{s+3/2}(\theta+h))$ on an interval of width $O(h)$, vanishes above the cell, and decays as $O((1+\mathrm{dist}/h)^{-3/2})$ below by zero-integral cancellation. Since the conditional Bernoulli success probabilities lie in $[1/4,3/4]$, the $n$-star Kullback--Leibler divergence satisfies
+\[
+D_{\mathrm{KL}}\!\left(\Prob_{g^{(k)}}^{\otimes n}\,\|\,\Prob_{g_+}^{\otimes n}\right) \;\le\; C n\int_0^\infty (\Delta D_\theta^{(k)}(p))^2 \frac{p}{\Sigma_{a_*}(p)}\,dp \;\le\; C' n\,h^{2s+4}(\theta+h)^2.
+\]
+Scaling the cell amplitude small enough makes this $\le\frac{1}{8}\log m$ at $h^{s+2}(\theta+h)=\sqrt{\log n/n}$, and Fano's inequality yields the matching expected sup risk $\Omega(h^s)$.
+
+\emph{Pure 2D proper motions without spectroscopy~\eqref{eq:pure2d_rate}:} For the upper bound, substitute $Q(p)=R(p)-\int_p^\infty(R-T)(t)\,dt/t$ into the adjoint functional of Theorem~\ref{thm:crossover}. For the transformed $p$-space test $\psi$ supported on $[a,b]$ ($a>0$), the adjoint integral kernel acting on $R-T$ is (up to sign) $k_{\mathrm{2D}}(t)=t^{-1}\int_0^t\psi(p)\,dp$, which vanishes identically for $t<a$ and satisfies $|k_{\mathrm{2D}}(t)|\le C h^{-3/2}/t$ for $t\ge a$. Hence $\int k_{\mathrm{2D}}(t)^2\Sigma(t)\,dt/t=O(h^{-3})$, strictly smaller than the $O(h^{-4})$ variance cost of the direct radial term, so the same grid and median-of-means estimator yields~\eqref{eq:pure2d_rate}. For the lower bound, the $\theta=1$ sequential Borsuk--Ulam packing produces tangential perturbations smaller by a factor $O(h)$ in the same envelope, contributing at most the same order of KL divergence even when exact LOS maps through order $2K$ are revealed for all $J$ tracers.
+\end{proof}
+
+\section{Exact Certificates, Constructive Realizations, and Synthetic Survey Verification}
+\label{sec:numerics}
+
+All quantitative verifications below use dimensionless Plummer units ($G=1$, total mass $\Mtot=1$, baseline scale $a=1$) and are reproduced independently in the accompanying verification archive.
+
+\subsection{Exact Integer-Arithmetic Certification of Core-vs-\texorpdfstring{$1/r$}{1/r}-Cusp Twins (Theorem~\ref{thm:corecusp}, Part~3)}
+
+Two complementary exact integer-arithmetic verifications certify Theorem~\ref{thm:corecusp}, Part~3:
+\begin{itemize}
+\item \emph{Continuum bivariate tensor-Bernstein certificate ($0<\eta\le 1/20$, $t\in(0,1]$):} Substituting $(t,z)=(t,20\eta)\in(0,1]^2$ and clearing positive denominators, all eight cleared sign polynomials---including the Eddington convexity bracket of the dark-matter remainder $4\pi\rho_1-\nu/100$---have strictly nonnegative exact integer tensor-Bernstein coefficients with strictly positive upper-right corners on the \emph{entire unsubdivided rectangle $(0,1]^2$}. This single bivariate certificate covers the entire continuum $0<\eta\le 1/20$ simultaneously, certifying strict positivity of both stellar and dark-matter distribution functions with explicit light-to-mass conversion coefficient $1/(400\pi)$ (stellar mass fraction $1/300$ at baseline light normalization $\int u^5 d^3\bx=4\pi/3$).
+\item \emph{Independent univariate real-root isolation and projection verification:} Exact $\Z[t]$ Vincent--Collins--Akritas~\cite{Collins1976} real-root isolation confirms zero real roots in $(0,1)$ for all seven sign polynomials at $\eta\in\{1/20,1/50,1/100\}$ (with core DF positivity ratios $0.3050<1$ for $f_{\mathrm{core}}$ and $0.6972<1$ for $\partial_E f_{\mathrm{core}}$ at $\eta=1/20$). At $n=11,\eta=1/20$, the exact enclosed-mass ratio at $t=1/10$ is $M_{\mathrm{cusp}}/M_{\mathrm{core}}=7596967/3784378\approx 2.007455$ (and $11.051\times$ at $t=0.01$, $6.046\times$ at $t=0.02$, $3.032\times$ at $t=0.05$, $1.456\times$ at $t=0.20$, $1.042\times$ at $t=0.50$), while direct numerical projection across $p\in[0.01,2.0]$ gives $\max|\Delta Z/Z|=3.10\times 10^{-16}$, proper-motion breaking of $3.09\%$ in $T(p)$ and $3.07\%$ in $R(p)$ (with $5.4\times$ radial-over-tangential contrast at $p=1.5$ and $6.3\times$ at $p=2.0$), and projected force integral~\eqref{eq:Q_int} accuracy $1.35\times 10^{-9}$.
+\item \emph{Direct 3D velocity quadrature, negative control, and $J=2$ realization:} Direct 3D velocity quadrature of $f_{\mathrm{core}}(E,L)$ reproduces $\nu,P_r,P_t$ to maximum relative error $8.5\text{--}8.9\times 10^{-15}$, direct Eddington quadrature matches $\nu$ to $2.01\times 10^{-7}$ and $P$ to $1.06\times 10^{-8}$, and the numerical light-to-mass dark-positivity threshold at $\eta=1/20$ passes at $0.1194$. As a negative control, dropping to $n=9$ ($\eta=1/50$) is cleanly rejected (negative central tracer curvature bracket with a root in $(0,1)$). An explicit $J=2$ tailored shell-perturbed tracer on $[0.4,2.2]$ satisfies the two zero-endpoint constraints to $|w_b(A)|=1.70\times 10^{-13}$ and $|w_b'(A)|=3.38\times 10^{-20}$, matches LOS dispersion to $\max|\Delta Z_2|=1.32\times 10^{-13}$, and preserves strict phase-space positivity on both sides (minimum cusp second-derivative ratio $0.839>0$ and maximum core Fricke correction ratio $0.109<1$).
+\end{itemize}
+
+\subsection{Certified Textbook-Plummer \texorpdfstring{$+LE^8$}{+LE\textasciicircum 8} \texorpdfstring{$1/r$}{1/r}-Cusp Witness (Theorem~\ref{thm:corecusp}, Part~4)}
+
+At finite amplitude $n=11,\eta=1/25$ (reported as a rigorously certified sufficient-convexity witness rather than the physical maximum), outward-rounded 120-bit dyadic Taylor integration of~\eqref{eq:plummer_ode} paired with an analytic tail contraction on $[1-2^{-24},1]$ certifies strict positivity of all seven normalized positivity, monotonicity, and Eddington-convexity tests across all radii (independently verified at Taylor order 13 across 399 slabs and Taylor order 18 across 773 slabs plus the analytic tail):
+\begin{itemize}
+\item Central potential scale: $Y(0)\in[1.028564456370303,\,1.028564456370304]$.
+\item Certified global lower margins (order 18): force $\ge 0.10778$, gravity $\ge 0.21557$, tracer light $\ge 0.87091$, tracer radial decay $\ge 0.57323$, total mass radial decay $\ge 0.17379$, stellar Eddington curvature $\ge 0.01722$, and total-mass Eddington curvature $\ge 0.04216$.
+\item Rigorously enclosed mass ratios $M_{\mathrm{cusp}}(r)/M_{\mathrm{Plummer}}(r)$ to 15 digits (each interval of width $10^{-15}$, with identical $\Mtot=1$, exact textbook Plummer $\Sigma(p)=\frac{4}{3}(1+p^2)^{-2}$ and $Z(p)=\frac{\pi}{16}(1+p^2)^{-5/2}$, positive stellar and dark DFs, and strictly decreasing dark-matter density on both sides):
+{\small\begin{alignat*}{2}
+t=0.01:\;& [11.743814114339846,\,11.743814114339847], &\quad t=0.10:\;& [1.910788583427829,\,1.910788583427830], \\
+t=0.02:\;& [6.288790950233176,\,6.288790950233177],   &\quad t=0.20:\;& [1.352771454256745,\,1.352771454256746], \\
+t=0.05:\;& [3.010600865326371,\,3.010600865326372],   &\quad t=0.50:\;& [1.025565959498285,\,1.025565959498286].
+\end{alignat*}}
+\end{itemize}
+An independent Chebyshev--Lobatto / Gauss--Jacobi contraction solver at $n=11,\eta=1/25$ (ODE max residual $1.54\times 10^{-12}$) agrees with the four base outward-rounded enclosures at $t\in\{0.02,0.05,0.10,0.20\}$ to all seven reported digits ($6.288791$, $3.010601$, $1.910789$, $1.352771$), confirms textbook Plummer $\Sigma(p)$ to $3.35\times 10^{-16}$ and $Z(p)$ to $7.98\times 10^{-12}$ ($1.62\times 10^{-13}$ for $p\le 0.2$), yields numerical grid estimate $\alpha\approx 0.1093$ for the allowed light-to-mass conversion weight (distinct from the rigorous 120-bit certification of the seven profile signs above and the analytic existence proved in Theorem~\ref{thm:corecusp}, Part~4), and rejects the $n=9$ negative control ($H_N(0)=-0.01122<0$).
+
+\subsection{Arbitrary-Order (\texorpdfstring{$K=2, J=2$}{K=2, J=2}) Positive-Fricke Realizations (Theorem~\ref{thm:nonident})}
+
+\begin{itemize}
+\item \emph{Exact rational global analytic witness ($K=2, J=2$):} Outside the compact-shell setting, for $\nu_1=u^5$ and $\nu_2=u^7$ under a field multiplier $Q(u^2)=d\Psi/du=1\pm P(u^2)$ of degree 7 in $u^2$ (exact rational nullity 1 at amplitude $1/10000$), the lifted Fricke distributions $f_a(E,L^2)=F_{a,0}(E)+L^2 F_{a,1}(E)+L^4 F_{a,2}(E)$ satisfy \emph{exact algebraic equality} of surface brightnesses and projected second- and fourth-order LOS velocity moments at every $p\ge 0$ for both tracers, with strictly nonzero exact rational enclosed-mass separation at $r=1$ ($1288423823/636241409890560000\approx 2.025\times 10^{-9}$ times the Plummer mass), strictly nonzero opposite-signed sixth-order integrated LOS moment differences (rational after division by $4\pi^2$), exact Bernstein certificates of $f_a>0$ and $\partial_E f_a>0$ for both tracers, and exact Bernstein certification of increasing, strictly convex total density in $\Psi$ (certifying positivity of the isotropic total DF, without claiming $\partial_E f_{\mathrm{tot}}>0$). Direct nested inverse-Abel and Gauss--Jacobi velocity quadrature across 13 projected radii reproduces intrinsic moments to $2.89\times 10^{-15}$ and confirms projected second- and fourth-order LOS mismatch $\le 6.67\times 10^{-16}$.
+\item \emph{Compact-shell numerical macro-illustration ($K=2, J=2$):} A deterministic compact-shell realization on $[0.45,2.2]$ for $a\in\{0.5,1.0\}$ achieves an $8.08\%$ local density contrast ($0.20\%$ force contrast) while preserving strict positivity and energy monotonicity ($\min f/f_0=0.952$, $\min\partial_E f/\partial_E f_0=0.530$), matching projected second- and fourth-order LOS moments across both tracers (including grazing tangencies) to $2.59\text{--}5.70\times 10^{-12}$ (versus a $1.10\times 10^9\times$ larger mismatch in a broken-endpoint negative control), while sky-radial proper-motion contrast exceeds sky-tangential contrast by $44.9\times$ ($a=0.5$) and $52.5\times$ ($a=1.0$). (Because direct 3D quadrature truncation error up to $8.94\times 10^{-4}$ on this numerical shell exceeds its sixth-order contrast, rigorous sixth-order separation is carried by the exact rational global witness above.)
+\end{itemize}
+
+\subsection{Projected-Jeans Identities, Orientation Crossover Falsifier, and Adjoint Recovery (Theorem~\ref{thm:crossover})}
+
+Across all five tested single-direction orientations $\theta\in\{0.1,0.25,0.5,0.75,1.0\}$ on anisotropic Osipkov--Merritt~\cite{Merritt1985,Osipkov1979} Plummer equilibria, the projected-Jeans relations~\eqref{eq:proj_jeans} hold to $5.83\times 10^{-11}$ and $2.22\times 10^{-11}$, the force integral~\eqref{eq:Q_int} and fixed-Cartesian algebraic shortcut $Q=2D_{1/2}-Z$ hold to $5.46\times 10^{-10}$, the bounded Volterra closure $U=H_\theta(D_\theta-Z)$ holds to $1.2\text{--}2.4\times 10^{-9}$, and the zero-spectroscopy pure-2D reconstruction $Q(p)=R(p)-\int_p^\infty(R-T)(t)\,dt/t$ holds to $2.34\times 10^{-10}$.
+
+In the zero-integral bump width-halving sweep (Figure~\ref{fig:crossover}; testing the forward Abel--Volterra transform scaling directly at $s=3$, outside the $s\ge 2K+6$ sufficient lifting regime), LOS mismatch remains $\le 1.23\times 10^{-17}$ while the effective decay exponent jumps cleanly from $5.518$ at $\theta=0$ (theory $s+5/2=5.5$) to $4.545\text{--}4.553$ across $\theta\in\{0.05,0.25,0.5,1.0\}$ (theory $s+3/2=4.5$). An independent check at $s=10$ (inside $s\ge 2K+6$) confirms the identical radial-vs-tangential split. Directly testing the Riemann--Liouville adjoint identity $\langle\varphi,\Delta Q\rangle=\langle\kappa_h,\Delta F\rangle$ yields relative accuracy $3.00\times 10^{-8}$, with $L^1$-norm halving growth $2.832$ (vs.\ $2^{3/2}=2.828$) for radial/Cartesian/2D-PM versus $5.650$ (vs.\ $2^{5/2}=5.657$) for tangential PM---an exact $1.995\times$ (one-derivative) ratio. As geometric negative controls, a $15\%$ distance-scale error breaks $R-T=p(T-Z)'$ by $63.0\%$ (while solving the kinematic distance relation recovers $\Dgal^2$ to $1.83\times 10^{-11}$), and a $10\%$ non-spherical perturbation to $T$ yields a $15.8\%$ identity violation.
+
+\subsection{Large-\texorpdfstring{$n$}{n} Discrete-Star Synthetic Survey Benchmarks (Theorem~\ref{thm:finitestar})}
+
+To illustrate finite-sample estimator behavior on discrete star catalogs (distinct from proving worst-case sup-norm minimax sharpness over $\calG_s(c)$ with $s\ge 2K+6$), we executed two Monte Carlo survey benchmarks:
+
+\begin{table}[t]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{7pt}
+\renewcommand{\arraystretch}{1.15}
+\begin{tabular}{@{} r r r r r @{}}
+\toprule
+\textbf{$n$ stars} &
+\begin{tabular}[c]{@{}r@{}}\textbf{Pure 2D PM}\\\textbf{$(R,T)$, no LOS}\end{tabular} &
+\begin{tabular}[c]{@{}r@{}}\textbf{Radial PM + LOS}\\\textbf{($\theta=1$)}\end{tabular} &
+\begin{tabular}[c]{@{}r@{}}\textbf{Cartesian 1D + LOS}\\\textbf{($\theta=1/2$)}\end{tabular} &
+\begin{tabular}[c]{@{}r@{}}\textbf{Tangential PM + LOS}\\\textbf{($\theta=0$)}\end{tabular} \\
+\midrule
+$2{,}000$       & $0.1097$ & $0.1265$ & $0.2165$ & $1.3517$ \\
+$10{,}000$      & $0.0690$ & $0.0725$ & $0.1807$ & $1.2459$ \\
+$50{,}000$      & $0.0461$ & $0.0468$ & $0.0922$ & $1.0516$ \\
+$200{,}000$     & $0.0319$ & $0.0326$ & $0.0654$ & $0.7267$ \\
+$1{,}000{,}000$ & $0.0175$ & $0.0187$ & $0.0414$ & $0.5570$ \\
+\bottomrule
+\end{tabular}
+\vspace{5pt}
+\caption{Pointwise adjoint-kernel estimator stochastic RMSE at $r=1.15$ across four astrometric channels (moment-matched Gaussian velocity surrogate on a perturbed Plummer field, $64$ replicates, $7$ median-of-means groups, dimensionless Plummer units). At $n=10^6$ stars, pure 2D PM ($31.7\times$), radial PM+LOS ($29.7\times$), and fixed Cartesian 1D PM+LOS ($13.5\times$; ratios computed from unrounded RMSEs) achieve substantially lower RMSE than tangential PM+LOS.}
+\label{tab:survey_rmse}
+\end{table}
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+  width=0.84\textwidth,
+  height=4.85cm,
+  xmode=log,
+  ymode=log,
+  xmin=1.6e3, xmax=1.35e6,
+  ymin=1.2e-2, ymax=2.1,
+  xtick={2e3,1e4,5e4,2e5,1e6},
+  xticklabels={$2\text{k}$,$10\text{k}$,$50\text{k}$,$200\text{k}$,$1\text{M}$},
+  ytick={0.02,0.05,0.1,0.2,0.5,1.0},
+  yticklabels={$0.02$,$0.05$,$0.10$,$0.20$,$0.50$,$1.00$},
+  xlabel={Number of observed stars $n$ (log scale; $64$ replicates, $7$ median-of-means groups)},
+  ylabel={RMSE at $r{=}1.15$},
+  xlabel style={font=\scriptsize},
+  ylabel style={font=\scriptsize},
+  tick label style={font=\scriptsize},
+  grid=both,
+  major grid style={gray!22},
+  minor grid style={gray!10},
+  legend columns=2,
+  legend style={at={(0.5,-0.30)}, anchor=north, font=\scriptsize, cells={anchor=west}, column sep=5pt, draw=gray!50, fill=white},
+  title style={font=\bfseries\footnotesize, at={(0.5,1.02)}, anchor=south},
+  title={Finite-star RMSE across astrometric channels ($n = 2\text{k} \to 1\text{M}$)}
+]
+  \addplot[very thick, dotted, ruledRed, mark=triangle*, mark size=2.1pt, mark options={solid}] coordinates
+    {(2000,1.3517) (10000,1.2459) (50000,1.0516) (200000,0.7267) (1000000,0.5570)};
+  \addlegendentry{Tangential PM + LOS ($\theta{=}0$, slope $0.149$)}
+
+  \addplot[very thick, dashdotted, curveOrange, mark=diamond*, mark size=2.1pt, mark options={solid}] coordinates
+    {(2000,0.2165) (10000,0.1807) (50000,0.0922) (200000,0.0654) (1000000,0.0414)};
+  \addlegendentry{Cartesian 1D PM + LOS ($\theta{=}1/2$, $13.5\times$ lower)}
+
+  \addplot[very thick, dashed, curveBlue, mark=square*, mark size=1.9pt, mark options={fill=white, draw=curveBlue, thick, solid}] coordinates
+    {(2000,0.1265) (10000,0.0725) (50000,0.0468) (200000,0.0326) (1000000,0.0187)};
+  \addlegendentry{Radial PM + LOS ($\theta{=}1$, $29.7\times$ lower)}
+
+  \addplot[very thick, provedGreen, mark=*, mark size=2.0pt] coordinates
+    {(2000,0.1097) (10000,0.0690) (50000,0.0461) (200000,0.0319) (1000000,0.0175)};
+  \addlegendentry{Pure 2D PM $(R,T)$, no LOS ($31.7\times$ lower)}
+
+  \draw[<->, >=stealth, thick, provedGreen!80!black] (axis cs:1000000,0.020) -- (axis cs:1000000,0.51);
+  \node[font=\bfseries\scriptsize, text=provedGreen!75!black, anchor=east, fill=white, fill opacity=0.92, text opacity=1, inner sep=1.5pt] at (axis cs:900000,0.12) {$31.7\times$};
+\end{axis}
+\end{tikzpicture}
+\caption{Stochastic RMSE scaling of the adjoint-kernel estimator of Theorem~\ref{thm:finitestar} across $n=2{,}000\to 1{,}000{,}000$ stars (Table~\ref{tab:survey_rmse}). Pure 2D proper motions without spectroscopy ($0.0175$), sky-radial PM+LOS ($0.0187$), and fixed Cartesian 1D PM+LOS ($0.0414$) achieve substantially lower RMSE than purely tangential PM+LOS ($0.5570$).}
+\label{fig:survey_rmse}
+\end{figure}
+
+\begin{enumerate}
+\item \emph{Pointwise estimator noise-amplification scaling ($n=2{,}000\to 1{,}000{,}000$ stars, Table~\ref{tab:survey_rmse} and Figure~\ref{fig:survey_rmse}):} Using a moment-matched Gaussian velocity surrogate on a perturbed Plummer field ($4{,}000$-point grid diagnostics: $\min g/g_0=0.9994$, $\min\rho/\rho_0=0.9899$, $\min(-\rho')/(-\rho_0')=0.6770$; true perturbation $\Delta g(1.15)=4.11\times 10^{-5}$), because $\Delta g(1.15)$ is much smaller than the lowest RMSE ($0.0175$), this benchmark serves explicitly as an \emph{estimator noise-amplification illustration} comparing stochastic variance across channels rather than evidence of resolved signal at $r=1.15$. At $n=10^6$ stars, pure 2D astrometry $(R,T)$ without spectroscopy ($0.0175$) and radial PM+LOS ($0.0187$) exhibit $31.7\times$ and $29.7\times$ lower RMSE than tangential PM+LOS ($0.5570$), while fixed Cartesian 1D PM+LOS ($\theta=1/2$, using $Q=2D_{1/2}-Z$) exhibits $13.5\times$ lower RMSE ($0.0414$). With $s=2$ proxy bandwidth schedules (outside $s\ge 2K+6$, where asymptotic $s=2$ reference slopes are $0.25$ vs.\ $0.20$), illustrative log-log slopes are $0.300$ (radial), $0.288$ (pure 2D), and $0.280$ (Cartesian) versus $0.149$ (tangential).
+\item \emph{Certified core-vs-$1/r$-cusp twin detection ($n=11,\eta=1/20$, $n_{\mathrm{stars}}=500\to 200{,}000$, $1{,}024$ paired replicates) and distance-bias null test:} Using moment-matched Gaussian velocity surrogates conditioned on the certified twins' exact projected second moments (with standardized separation $z=|\mu_{\mathrm{cusp}}-\mu_{\mathrm{core}}|/\sqrt{\frac{1}{2}(\sigma_{\mathrm{cusp}}^2+\sigma_{\mathrm{core}}^2)}$):
+\begin{itemize}
+\item \emph{LOS-only channel:} Even at $n=200{,}000$ stars, LOS velocity dispersions remain indistinguishable from random guessing ($\mathrm{AUC}=0.5156$, $z=0.059$, identical across all astrometric noise levels).
+\item \emph{Proper-motion breaking across fractional astrometric noise ($\sigma_{\mathrm{PM}}/\sigma_0\in\{0\%,15\%,50\%\}$ at $n=200{,}000$):} The three strongest channels degrade monotonically---tangential PM$-$LOS ($\mathrm{AUC}=0.9240\to 0.9207\to 0.8898$, $z=2.008\to 1.979\to 1.728$), pure 2D PM without spectroscopy ($\mathrm{AUC}=0.8550\to 0.8452\to 0.7846$, $z=1.480\to 1.420\to 1.110$), and Cartesian 1D PM$-$LOS ($\mathrm{AUC}=0.7031\to 0.6984\to 0.6747$, $z=0.759\to 0.746\to 0.659$)---while radial PM$-$LOS sits at $\mathrm{AUC}=0.6203\to 0.6214\to 0.6109$ ($z=0.422\to 0.425\to 0.384$, flat within sampling noise at $15\%$ before declining at $50\%$). Higher two-point discrimination for tangential PM$-$LOS on this fixed low-frequency core-vs-$1/r$-cusp pair does not conflict with the one-derivative radial/Cartesian minimax advantage of Theorems~\ref{thm:crossover}--\ref{thm:finitestar}: the former measures a fixed low-frequency inner-aperture contrast (tracking $P_t$), whereas Theorems~\ref{thm:crossover}--\ref{thm:finitestar} govern worst-case high-frequency nonparametric force recovery in sup norm. Current internal proper-motion datasets in classical dwarf spheroidals remain far smaller---for example, $364$ selected Draco PM stars in Vitral et al.~\cite{Vitral2024} and $575$ Sculptor stars with \emph{Gaia} PMs in Sanjeev~\cite{Sanjeev2026} (see also~\cite{Banares2026})---underscoring why wide-field astrometry from Roman, ELT, and JWST is decisive.
+\item \emph{Model-free distance-bias null test ($\E[v_R^2+v_T^2-2v_Z^2]=0$, $n=10{,}000$, $256$ replicates):} At true distance, the mean statistic is $5.0\times 10^{-4}\pm 3.69\times 10^{-3}$; a $5\%$ distance overestimate ($\Dgal^{\mathrm{est}}=1.05\Dgal^{\mathrm{true}}$) produces $z=5.43$ ($\mathrm{mean}=0.0208$) with zero assumptions on $\Phi(r)$ or $\beta(r)$.
+\end{itemize}
+\end{enumerate}
+
+\section{Discussion}
+\label{sec:discussion}
+
+\subsection{Astrophysical Implications for Survey Design}
+
+Our theorems translate directly into quantitative survey-design guidance for dwarf spheroidal and globular-cluster dark-matter mapping (\emph{Gaia} DR4, HST/JWST multi-epoch astrometry, Roman, and ELT/TMT):
+\begin{enumerate}
+\item \emph{Why higher-order LOS moments alone plateau:} Even with arbitrary finite LOS moment profiles ($2K$) and $J$ distinct populations, worst-case nonparametric force uncertainty over $\calG_s(c)$ decays only as $\min\{J,\log(1/\epsilon)\}^{-s}$ (or $\min\{J,\log n\}^{-s}$ with $n$ stars in the bounded moment channel). Tighter empirical uncertainty intervals reported by parametric or flexible-basis LOS-only Jeans models (such as GravSphere~\cite{Read2017} and GravSphere2~\cite{Banares2026}) therefore reflect additional structural regularization imposed on $\beta(r)$ and $\rho(r)$ (together with full-velocity-shape information beyond fixed low-order moments), rather than nonparametric finite-moment identifiability alone.
+\item \emph{Why sky-radial or single-axis Cartesian astrometry beats sky-tangential astrometry by one full derivative:} At the tangent sphere $r=p$, the three-dimensional radial velocity $v_r$ points strictly along $\be_R$ and has zero projection onto both $\be_{\mathrm{los}}$ and $\be_T$. Adding sky-radial proper motion $\mu_R$---or even a single fixed Cartesian sky direction ($\theta=1/2$, such as 1D scanning astrometry averaged around annuli)---achieves the full 3D optimal rate $\Theta(\epsilon^{s/(s+3/2)})$ / $(\log n/n)^{s/(2s+4)}$, whereas purely tangential proper motion $\mu_T$ suffers an entire extra derivative loss ($\Theta(\epsilon^{s/(s+5/2)})$ / $(\log n/n)^{s/(2s+6)}$).
+\item \emph{Zero-spectroscopy optimality:} Pure 2D proper motions $(R,T)$ without radial-velocity spectroscopy already achieve the optimal $\Theta(\epsilon^{s/(s+3/2)})$ and $(\log n/n)^{s/(2s+4)}$ exponents via $Q(p)=R(p)-\int_p^\infty(R-T)(t)\,dt/t$.
+\end{enumerate}
+
+\subsection{Scope Boundaries and Open Questions}
+
+Every theorem above operates in steady, nonrotating spherical equilibrium with known tracer density $\nu(r)$, known surface normalization, complete radial coverage, and known distance $\Dgal$. The first projected relation $R-T=p(T-Z)'$ is purely geometric (spherical symmetry alone, so its satisfaction cannot by itself demonstrate dynamical equilibrium), while the classical kinematic distance check from all three velocity components is due to Leonard and Merritt~\cite{Leonard1989} and Watkins et al.~\cite{Watkins2013}. Real observations introduce systematics outside idealized minimax exponents: distance uncertainty, azimuthal selection bias on fixed-axis Cartesian averages, axisymmetric projection inclination degeneracies, rotation, tidal disequilibrium, unresolved binaries, foreground contamination, and velocity-window clipping. Furthermore, our $K=1$ core-vs-$1/r$-cusp pairs (Theorem~\ref{thm:corecusp}) match second moments only (not $K\ge 2$ or complete velocity distributions), the rational pair's explicit mass ratios are evaluated at compactified radius $t=r/\sqrt{1+r^2}$ and its light has a linear central spatial deficit even though its logarithmic slope tends to zero~\cite{Valenciano2026}, our Theorem~\ref{thm:finitestar} finite-$n$ lower bound applies to the specified randomized second-moment channel rather than unrestricted raw velocity distributions, and our equilibria carry no assertion of nonlinear dynamical stability.
+
+\begin{openquestion}[Dejonghe--Merritt Question~2 under velocity censoring or incomplete angular support]
+When full bound phase space is populated up to $E\to 0^+$ (or up to any constant cutoff $E\ge E_0$), the escape-velocity edge satisfies $v_{\max}^2(p)=2(\Psi(p)-E_0)$ and differentiating directly recovers $g(p)=-\Psi'(p)$. If observations are censored to a fixed spectrograph window $|\vlos|\le V_{\mathrm{cut}}$ or the equilibrium has unknown spatially or angularly varying cutoff support, does the complete LOS velocity distribution $P(\vlos\mid p)$ uniquely determine $g(r)$ among positive spherical equilibria, or do non-identifiable pairs survive at $K=\infty$?
+\end{openquestion}
+
+\begin{openquestion}[Core-vs-$1/r$-cusp realizability at fourth and higher orders $K\ge 2$]
+Theorem~\ref{thm:corecusp} constructs exact positive-DF core-vs-$1/r$-cusp twins matching $\Sigma_a(p)$ and $Z_a(p)$ ($K=1$) across arbitrary finite $J$ tracers right at the $O(L)$ boundary. Do positive self-consistent core-vs-$1/r$-cusp twins exist that also match fourth-order ($K=2$, or arbitrary finite $K$) projected LOS velocity moments at every projected radius, or do fourth-order moments coupled with phase-space positivity impose a strict inner-slope separation?
+\end{openquestion}
+
+\begin{openquestion}[Raw uncompressed velocity lower bound in finite-$n$ astrometry]
+Theorem~\ref{thm:finitestar} establishes the sharp finite-star rate $h^{s+2}(\theta+h)=\sqrt{\log n/n}$ for the bounded randomized second-moment channel, with the matching upper bound holding identically for raw bounded squared velocities. Does the same minimax lower bound hold when the statistician observes raw uncompressed velocity triples $(p_i,v_{\mathrm{los},i},v_{D,i})$ under arbitrary positive equilibria?
+\end{openquestion}
+
+\begin{openquestion}[Axisymmetric proper-motion crossover and distance-error coupling]
+In axisymmetric rotating stellar systems (e.g., oblate dwarf spheroidals and early-type galaxies viewed at unknown inclination $i$), how does the orientation crossover exponent between sky-radial and sky-tangential proper motions interact with the inclination degeneracy and unknown kinematic distance $\Dgal$?
+\end{openquestion}
+
+\begin{conjecture}[Uniform-in-$K$ asymptotic constant growth for finite-order LOS degeneracy]
+In Theorems~\ref{thm:nonident} and~\ref{thm:losminimax}, the separation constants depend on the fixed moment order $K$. We conjecture that as $K\to\infty$ at fixed smoothness $s$ and fixed tracer count $J$, the maximum achievable enclosed-mass gap among strictly positive $2K$-matched equilibria decays super-polynomially in $K$ once $2K$ exceeds the smoothness budget of the Fricke fractional Abel lift, governing the finite-to-infinite moment transition.
+\end{conjecture}
+
+\section*{Acknowledgments}
+
+This work was done overwhelmingly by AI models, under author's supervision and steer, variously using Anthropic's Claude, OpenAI's ChatGPT and Google's Gemini. The author stands behind every result in this paper and assumes full responsibility for its correctness.
+
+\renewcommand{\bibliofont}{\footnotesize\linespread{0.94}\selectfont}
+\begin{thebibliography}{99}
+\setlength{\itemsep}{0.2pt}
+\setlength{\parsep}{0pt}
+\setlength{\parskip}{0pt}
+
+\bibitem{Agnello2012}
+A.~Agnello and N.~W. Evans, \emph{A virial core in the Sculptor dwarf spheroidal galaxy}, Astrophys. J. Lett. \textbf{754} (2012), L39, \href{https://doi.org/10.1088/2041-8205/754/2/L39}{doi:10.1088/2041-8205/754/2/L39}
+
+\bibitem{Amorisco2011}
+N.~C. Amorisco and N.~W. Evans, \emph{Dark matter cores and cusps: the case of multiple stellar populations in dwarf spheroidals}, Mon. Not. R. Astron. Soc. \textbf{419} (2012), 184--196, \href{https://doi.org/10.1111/j.1365-2966.2011.19684.x}{doi:10.1111/j.1365-2966.2011.19684.x}
+
+\bibitem{An2011}
+J.~H. An, \emph{Constraints on velocity anisotropy of spherical systems with separable augmented densities}, Astrophys. J. \textbf{736} (2011), 151, \href{https://doi.org/10.1088/0004-637X/736/2/151}{doi:10.1088/0004-637X/736/2/151}
+
+\bibitem{An2006}
+J.~H. An and N.~W. Evans, \emph{A cusp slope--central anisotropy theorem}, Astrophys. J. \textbf{642} (2006), 752--758, \href{https://doi.org/10.1086/501040}{doi:10.1086/501040}
+
+\bibitem{An2009}
+J.~H. An and N.~W. Evans, \emph{A theorem on central velocity dispersions}, Astrophys. J. \textbf{701} (2009), 1500--1505, \href{https://doi.org/10.1088/0004-637X/701/2/1500}{doi:10.1088/0004-637X/701/2/1500}
+
+\bibitem{An2012}
+J.~H. An, N.~W. Evans, and A.~J. Deason, \emph{Mass estimators in the Gaia era}, Mon. Not. R. Astron. Soc. \textbf{420} (2012), 2562--2568, \href{https://doi.org/10.1111/j.1365-2966.2011.20226.x}{doi:10.1111/j.1365-2966.2011.20226.x}, \href{https://arxiv.org/abs/1111.2989}{arXiv:1111.2989}
+
+\bibitem{Banares2026}
+A.~Ba\~nares-Hern\'andez, J.~I. Read, and M.~P. J\'ulio, \emph{GravSphere2: A higher-order Jeans method for mass-modeling spherical stellar systems}, Astron. Astrophys. \textbf{705} (2026), A212, \href{https://doi.org/10.1051/0004-6361/202557195}{doi:10.1051/0004-6361/202557195}, \href{https://arxiv.org/abs/2509.24103}{arXiv:2509.24103}
+
+\bibitem{Battaglia2022}
+G.~Battaglia and C.~Nipoti, \emph{Stellar dynamics and dark matter in Local Group dwarf galaxies}, Nature Astronomy \textbf{6} (2022), 659--672, \href{https://doi.org/10.1038/s41550-022-01638-7}{doi:10.1038/s41550-022-01638-7}
+
+\bibitem{Binney1982}
+J.~Binney and G.~A. Mamon, \emph{M/L and velocity anisotropy from observations of spherical galaxies, or must M87 have a massive black hole?}, Mon. Not. R. Astron. Soc. \textbf{200} (1982), 361--375, \href{https://doi.org/10.1093/mnras/200.2.361}{doi:10.1093/mnras/200.2.361}
+
+\bibitem{Binney2008}
+J.~Binney and S.~Tremaine, \emph{Galactic Dynamics}, 2nd ed., Princeton University Press, Princeton, NJ, 2008, \href{https://doi.org/10.1515/9781400828722}{doi:10.1515/9781400828722}
+
+\bibitem{Breddels2013}
+M.~A. Breddels and A.~Helmi, \emph{An analytic distribution function for a massless cored stellar system in a cuspy dark matter halo}, Astron. Astrophys. \textbf{558} (2013), L3, \href{https://doi.org/10.1051/0004-6361/201322449}{doi:10.1051/0004-6361/201322449}, \href{https://arxiv.org/abs/1308.1690}{arXiv:1308.1690}
+
+\bibitem{Cappellari2015}
+M.~Cappellari, \emph{General spherical anisotropic Jeans models of stellar kinematics: including proper motions and radial velocities}, preprint (2015), \href{https://arxiv.org/abs/1504.05533}{arXiv:1504.05533}
+
+\bibitem{Cavalier2008}
+L.~Cavalier, \emph{Nonparametric statistical inverse problems}, Inverse Problems \textbf{24} (2008), 034004, \href{https://doi.org/10.1088/0266-5611/24/3/034004}{doi:10.1088/0266-5611/24/3/034004}
+
+\bibitem{Ciotti2010}
+L.~Ciotti and L.~Morganti, \emph{How general is the global density slope--anisotropy inequality?}, Mon. Not. R. Astron. Soc. \textbf{408} (2010), 1070--1077, \href{https://doi.org/10.1111/j.1365-2966.2010.17184.x}{doi:10.1111/j.1365-2966.2010.17184.x}
+
+\bibitem{Collins1976}
+G.~E. Collins and A.~G. Akritas, \emph{Polynomial real root isolation using Descartes' rule of signs}, in \emph{Proceedings of the Third ACM Symposium on Symbolic and Algebraic Computation (SYMSAC '76)}, ACM, New York, 1976, pp.~272--275, \href{https://doi.org/10.1145/800205.806346}{doi:10.1145/800205.806346}
+
+\bibitem{Dejonghe1986}
+H.~Dejonghe, \emph{Stellar dynamics and the description of stellar systems}, Phys. Rep. \textbf{133} (1986), 217--313, \href{https://doi.org/10.1016/0370-1573(86)90098-0}{doi:10.1016/0370-1573(86)90098-0}
+
+\bibitem{Dejonghe1992}
+H.~Dejonghe and D.~Merritt, \emph{Inferring the mass of spherical stellar systems from velocity moments}, Astrophys. J. \textbf{391} (1992), 531--549, \href{https://doi.org/10.1086/171368}{doi:10.1086/171368}
+
+\bibitem{Evans2009}
+N.~W. Evans, J.~H. An, and M.~G. Walker, \emph{Cores and cusps in the dwarf spheroidals}, Mon. Not. R. Astron. Soc. Lett. \textbf{393} (2009), L50--L54, \href{https://doi.org/10.1111/j.1745-3933.2008.00596.x}{doi:10.1111/j.1745-3933.2008.00596.x}
+
+\bibitem{Fricke1952}
+W.~Fricke, \emph{Dynamische Begr\"undung der Geschwindigkeitsverteilung im Sternsystem}, Astron. Nachr. \textbf{280} (1952), 193--216, \href{https://doi.org/10.1002/asna.19522800502}{doi:10.1002/asna.19522800502}
+
+\bibitem{Gerhard1993}
+O.~E. Gerhard, \emph{Line-of-sight velocity profiles in spherical galaxies: breaking the degeneracy between anisotropy and mass}, Mon. Not. R. Astron. Soc. \textbf{265} (1993), 213--230, \href{https://doi.org/10.1093/mnras/265.1.213}{doi:10.1093/mnras/265.1.213}
+
+\bibitem{Guerra2023}
+J.~Guerra, M.~Geha, and L.~E. Strigari, \emph{Forecasts on the dark matter density profiles of dwarf spheroidal galaxies with current and future kinematic observations}, Astrophys. J. \textbf{943} (2023), 121, \href{https://doi.org/10.3847/1538-4357/aca8a5}{doi:10.3847/1538-4357/aca8a5}
+
+\bibitem{Hernquist1990}
+L.~Hernquist, \emph{An analytical model for spherical galaxies and bulges}, Astrophys. J. \textbf{356} (1990), 359--364, \href{https://doi.org/10.1086/168845}{doi:10.1086/168845}
+
+\bibitem{Kent1990}
+S.~M. Kent, \emph{New virial theorems for spherically symmetric systems}, Mon. Not. R. Astron. Soc. \textbf{247} (1990), 702--704, \href{https://ui.adsabs.harvard.edu/abs/1990MNRAS.247..702K}{ADS:1990MNRAS.247..702K}
+
+\bibitem{Lazar2020}
+A.~Lazar and J.~S. Bullock, \emph{Accurate mass estimates from the proper motions of dispersion-supported galaxies}, Mon. Not. R. Astron. Soc. \textbf{493} (2020), 5825--5837, \href{https://doi.org/10.1093/mnras/staa692}{doi:10.1093/mnras/staa692}
+
+\bibitem{Leonard1989}
+P.~J.~T. Leonard and D.~Merritt, \emph{The mass of the open star cluster M35 as derived from proper motions}, Astrophys. J. \textbf{339} (1989), 195--208, \href{https://doi.org/10.1086/167287}{doi:10.1086/167287}
+
+\bibitem{Lokas2002}
+E.~L. \L okas, \emph{Dark matter distribution in dwarf spheroidal galaxies}, Mon. Not. R. Astron. Soc. \textbf{333} (2002), 697--708, \href{https://doi.org/10.1046/j.1365-8711.2002.05457.x}{doi:10.1046/j.1365-8711.2002.05457.x}
+
+\bibitem{Lounici2011}
+K.~Lounici and R.~Nickl, \emph{Global uniform risk bounds for wavelet deconvolution estimators}, Ann. Stat. \textbf{39} (2011), 201--231, \href{https://doi.org/10.1214/10-AOS836}{doi:10.1214/10-AOS836}
+
+\bibitem{Massari2018}
+D.~Massari, M.~A. Breddels, A.~Helmi, L.~Posti, A.~G.~A. Brown, and E.~Tolstoy, \emph{Three-dimensional motions in the Sculptor dwarf galaxy as a glimpse of a new era}, Nature Astronomy \textbf{2} (2018), 156--161, \href{https://doi.org/10.1038/s41550-017-0322-y}{doi:10.1038/s41550-017-0322-y}
+
+\bibitem{Merrifield1990}
+M.~R. Merrifield and S.~M. Kent, \emph{Fourth moments and the dynamics of spherical systems}, Astron. J. \textbf{99} (1990), 1548--1557, \href{https://doi.org/10.1086/115438}{doi:10.1086/115438}
+
+\bibitem{Merritt1985}
+D.~Merritt, \emph{Spherical stellar systems with spheroidal velocity distributions}, Astron. J. \textbf{90} (1985), 1027--1037, \href{https://doi.org/10.1086/113810}{doi:10.1086/113810}
+
+\bibitem{Merritt1993}
+D.~Merritt, \emph{Dynamical mapping of hot stellar systems}, Astrophys. J. \textbf{413} (1993), 79--92, \href{https://doi.org/10.1086/172979}{doi:10.1086/172979}
+
+\bibitem{Merritt2006}
+D.~Merritt, \emph{Dynamics of galaxy cores and supermassive black holes}, Rep. Prog. Phys. \textbf{69} (2006), 2513--2579, \href{https://doi.org/10.1088/0034-4885/69/9/R01}{doi:10.1088/0034-4885/69/9/R01}, \href{https://arxiv.org/abs/astro-ph/0605070}{arXiv:astro-ph/0605070}
+
+\bibitem{Navarro1996}
+J.~F. Navarro, C.~S. Frenk, and S.~D.~M. White, \emph{The structure of cold dark matter halos}, Astrophys. J. \textbf{462} (1996), 563--575, \href{https://doi.org/10.1086/177173}{doi:10.1086/177173}
+
+\bibitem{Osipkov1979}
+L.~P. Osipkov, \emph{Spherical systems of gravitating bodies with an ellipsoidal velocity distribution}, Sov. Astron. Lett. \textbf{5} (1979), 42--44, \href{https://ui.adsabs.harvard.edu/abs/1979SvAL....5...42O}{ADS:1979SvAL....5...42O}
+
+\bibitem{Read2017}
+J.~I. Read and P.~Steger, \emph{How to break the density--anisotropy degeneracy in spherical stellar systems}, Mon. Not. R. Astron. Soc. \textbf{471} (2017), 4541--4559, \href{https://doi.org/10.1093/mnras/stx1798}{doi:10.1093/mnras/stx1798}
+
+\bibitem{Rehemtulla2022}
+N.~Rehemtulla, M.~Valluri, and E.~Vasiliev, \emph{Non-parametric spherical Jeans mass estimation with B-splines}, Mon. Not. R. Astron. Soc. \textbf{511} (2022), 5536--5549, \href{https://doi.org/10.1093/mnras/stac400}{doi:10.1093/mnras/stac400}
+
+\bibitem{Richardson2013}
+T.~Richardson and M.~Fairbairn, \emph{Analytical solutions to the mass--anisotropy degeneracy with higher order Jeans analysis: a general method}, Mon. Not. R. Astron. Soc. \textbf{432} (2013), 3361--3380, \href{https://doi.org/10.1093/mnras/stt686}{doi:10.1093/mnras/stt686}
+
+\bibitem{Richardson2014}
+T.~Richardson and M.~Fairbairn, \emph{On the dark matter profile in Sculptor: breaking the $\beta$ degeneracy with virial shape parameters}, Mon. Not. R. Astron. Soc. \textbf{441} (2014), 1584--1600, \href{https://doi.org/10.1093/mnras/stu691}{doi:10.1093/mnras/stu691}
+
+\bibitem{SanchezAlmeida2023}
+J.~S\'anchez Almeida, A.~R. Plastino, and I.~Trujillo, \emph{Can cuspy dark matter dominated halos hold cored stellar mass distributions?}, Astrophys. J. \textbf{954} (2023), 153, \href{https://doi.org/10.3847/1538-4357/ace534}{doi:10.3847/1538-4357/ace534}, \href{https://arxiv.org/abs/2307.01256}{arXiv:2307.01256}
+
+\bibitem{Sanjeev2026}
+R.~Sanjeev, \emph{Constraining the inner dark-matter slope of Sculptor: a comparative analysis of dynamical methods}, preprint (2026), \href{https://arxiv.org/abs/2608.23618}{arXiv:2608.23618}
+
+\bibitem{Sharafutdinov1994}
+V.~A. Sharafutdinov, \emph{Integral Geometry of Tensor Fields}, VSP, Utrecht, 1994, \href{https://doi.org/10.1515/9783110900095}{doi:10.1515/9783110900095}
+
+\bibitem{Strigari2007}
+L.~E. Strigari, J.~S. Bullock, and M.~Kaplinghat, \emph{Determining the nature of dark matter with astrometry}, Astrophys. J. Lett. \textbf{657} (2007), L1--L4, \href{https://doi.org/10.1086/512976}{doi:10.1086/512976}
+
+\bibitem{Valenciano2026}
+F.~Valenciano, J.~Martin Camalich, A.~Di Cintio, J.~F. Navarro, G.~Battaglia, R.~Errani, and J.~I. Read, \emph{Cored galaxies in cuspy dark matter halos}, Astron. Astrophys. \textbf{710} (2026), A329, \href{https://doi.org/10.1051/0004-6361/202558629}{doi:10.1051/0004-6361/202558629}, \href{https://arxiv.org/abs/2512.15886}{arXiv:2512.15886}
+
+\bibitem{Valluri2026}
+M.~Valluri et al.\ (DESI Collaboration), \emph{Non-parametric spherical Jeans estimate of the mass profile of the Milky Way from DESI DR2 halo stars with NIMBLE}, preprint (2026), \href{https://arxiv.org/abs/2612.00171}{arXiv:2612.00171}
+
+\bibitem{vanderMarel2010}
+R.~P. van der Marel and J.~Anderson, \emph{New limits on an intermediate-mass black hole in Omega Centauri. II. Dynamical models}, Astrophys. J. \textbf{710} (2010), 1063--1088, \href{https://doi.org/10.1088/0004-637X/710/2/1063}{doi:10.1088/0004-637X/710/2/1063}
+
+\bibitem{Vitral2021}
+E.~Vitral and G.~A. Mamon, \emph{Does NGC 6397 contain an intermediate-mass black hole or a more diffuse inner subcluster?}, Astron. Astrophys. \textbf{646} (2021), A63, \href{https://doi.org/10.1051/0004-6361/202039650}{doi:10.1051/0004-6361/202039650}
+
+\bibitem{Vitral2024}
+E.~Vitral et al., \emph{HSTPROMO internal proper motion kinematics of dwarf spheroidal galaxies. I. Velocity anisotropy and dark matter cusp slope of Draco}, Astrophys. J. \textbf{970} (2024), 1, \href{https://doi.org/10.3847/1538-4357/ad571c}{doi:10.3847/1538-4357/ad571c}, \href{https://arxiv.org/abs/2407.07769}{arXiv:2407.07769}
+
+\bibitem{Walker2011}
+M.~G. Walker and J.~Pe\~narrubia, \emph{A method for measuring (slopes of) the mass profiles of dwarf spheroidal galaxies}, Astrophys. J. \textbf{742} (2011), 20, \href{https://doi.org/10.1088/0004-637X/742/1/20}{doi:10.1088/0004-637X/742/1/20}
+
+\bibitem{Wang2005}
+X.~Wang, M.~Woodroofe, M.~G. Walker, M.~Mateo, and E.~Olszewski, \emph{Estimating dark matter distributions}, Astrophys. J. \textbf{626} (2005), 145--158, \href{https://doi.org/10.1086/429792}{doi:10.1086/429792}
+
+\bibitem{Watkins2013}
+L.~L. Watkins, G.~van de Ven, M.~den Brok, and R.~C. van den Bosch, \emph{Discrete dynamical models of $\omega$ Centauri}, Mon. Not. R. Astron. Soc. \textbf{436} (2013), 2598--2615, \href{https://doi.org/10.1093/mnras/stt1756}{doi:10.1093/mnras/stt1756}
+
+\end{thebibliography}
+
+\end{document}
