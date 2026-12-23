@@ -9,7 +9,7 @@ Only 32-byte SHA-256 hashes left the author's workstation to obtain these proofs
 - **Proof Package Generated:** `2026-12-23 03:26:21 UTC`
 - **Manifest (`SHA256SUMS.txt`) SHA-256:** `59f2678f8bc70c2f97327381b894bb6198ad3326272aaf9ac49fafa042598b28`
 - **RFC 3161 Trusted Timestamp (Instant UTC):** **VERIFIED — 2026-12-23 03:26:15 UTC** (signed by DigiCert, serial `0x03D622E8D4B3B1058A7D43B0E4854243`; verified locally with OpenSSL against system CA root bundle)
-- **OpenTimestamps (Bitcoin Blockchain):** **Pending Bitcoin confirmation — submitted 2026-12-23 03:26 UTC** (4 public Bitcoin calendar(s) committed; Bitcoin block inclusion typically completes in 1–2 hours; not yet Bitcoin-confirmed)
+- **OpenTimestamps (Bitcoin Blockchain):** **Confirmed in Bitcoin block #981270 at 2026-12-23 03:56:44 UTC** (block hash `00000000000000000001ebf01f7dd0538ecbb0bcbcbde857f33f7096a5a278e3`; cryptographically verified merkle root)
 
 ## Certified Files & Exact SHA-256 Fingerprints
 | File | Size (bytes) | SHA-256 |
@@ -21,8 +21,8 @@ Only 32-byte SHA-256 hashes left the author's workstation to obtain these proofs
 ## Cryptographic Proof Files in This Folder
 - **RFC 3161 (`.tsr`):** `SHA256SUMS.txt.tsr` certifies `SHA256SUMS.txt` (SHA-256 `59f2678f8bc70c2f97327381b894bb6198ad3326272aaf9ac49fafa042598b28`) at **`2026-12-23 03:26:15 UTC`** via DigiCert (`http://timestamp.digicert.com`), status: **VERIFIED**.
 - **RFC 3161 (`.tsr`):** `galaxy_astrometry_mass_anisotropy_v3_frozen.pdf.tsr` certifies `galaxy_astrometry_mass_anisotropy_v3_frozen.pdf` (SHA-256 `2c957d07ead864b69360197c7e51033b51f1db222ee992734552965e6e3c96cd`) at **`2026-12-23 03:26:15 UTC`** via DigiCert (`http://timestamp.digicert.com`), status: **VERIFIED**.
-- **OpenTimestamps (`.ots`):** `SHA256SUMS.txt.ots` certifies `SHA256SUMS.txt` (SHA-256 `59f2678f8bc70c2f97327381b894bb6198ad3326272aaf9ac49fafa042598b28`) — **Pending Bitcoin confirmation — submitted 2026-12-23 03:26 UTC** (calendars: `https://alice.btc.calendar.opentimestamps.org`, `https://bob.btc.calendar.opentimestamps.org`, `https://btc.calendar.catallaxy.com`, `https://finney.calendar.eternitywall.com`).
-- **OpenTimestamps (`.ots`):** `galaxy_astrometry_mass_anisotropy_v3_frozen.pdf.ots` certifies `galaxy_astrometry_mass_anisotropy_v3_frozen.pdf` (SHA-256 `2c957d07ead864b69360197c7e51033b51f1db222ee992734552965e6e3c96cd`) — **Pending Bitcoin confirmation — submitted 2026-12-23 03:26 UTC** (calendars: `https://alice.btc.calendar.opentimestamps.org`, `https://bob.btc.calendar.opentimestamps.org`, `https://btc.calendar.catallaxy.com`, `https://finney.calendar.eternitywall.com`).
+- **OpenTimestamps (`.ots`):** `SHA256SUMS.txt.ots` certifies `SHA256SUMS.txt` (SHA-256 `59f2678f8bc70c2f97327381b894bb6198ad3326272aaf9ac49fafa042598b28`) — **Confirmed in Bitcoin block #981270 at `2026-12-23 03:56:44 UTC`** (block `00000000000000000001ebf01f7dd0538ecbb0bcbcbde857f33f7096a5a278e3`).
+- **OpenTimestamps (`.ots`):** `galaxy_astrometry_mass_anisotropy_v3_frozen.pdf.ots` certifies `galaxy_astrometry_mass_anisotropy_v3_frozen.pdf` (SHA-256 `2c957d07ead864b69360197c7e51033b51f1db222ee992734552965e6e3c96cd`) — **Confirmed in Bitcoin block #981270 at `2026-12-23 03:56:44 UTC`** (block `00000000000000000001ebf01f7dd0538ecbb0bcbcbde857f33f7096a5a278e3`).
 
 ## Public Links & Third-Party Web Archives
 - **Zenodo:** https://doi.org/10.5281/zenodo.25550609
